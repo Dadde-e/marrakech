@@ -311,17 +311,9 @@
                         <span data-i18n="featuredTag" class="text-xs tracking-[0.3em] uppercase text-luxuryGold">SELEZIONE ESCLUSIVA</span>
                         <h2 data-i18n="featuredTitle" class="font-cormorant text-3xl font-light text-ink mt-1">Prodotti in Evidenza</h2>
                     </div>
-                    <a href="#prodotti" data-i18n="seeAll" class="text-xs tracking-[0.2em] text-[#6E625A] hover:text-luxuryGold uppercase transition">
-                        VEDI TUTTI &rarr;
-                    </a>
                 </div>
                 <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
-                <div class="text-center mt-12">
-                    <a href="#prodotti" data-i18n="showAllProducts" class="inline-flex items-center justify-center border border-luxuryGold text-luxuryGold hover:bg-luxuryGold hover:text-white px-9 py-3.5 text-xs tracking-[0.2em] uppercase transition">
-                        MOSTRA TUTTI I PRODOTTI
-                    </a>
-                </div>
-            </div>
+</div>
         </section>
 
         <section id="view-grazie" class="page-view max-w-2xl mx-auto px-6 py-24 text-center space-y-6">
@@ -471,8 +463,8 @@
                 heroTitle: "Artigianato Autentico <br><em>& Ceramiche di Marrakech</em>",
                 heroDesc: "Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.",
                 shopBtn: "ESPLORA LA COLLEZIONE",
-                featuredTag: "SELEZIONE ESCLUSIVA",
-                featuredTitle: "Prodotti in Evidenza",
+                featuredTag: "COLLEZIONE COMPLETA",
+                featuredTitle: "Tutti i Prodotti",
                 seeAll: "VEDI TUTTI \u2192",
                 showAllProducts: "MOSTRA TUTTI I PRODOTTI",
                 catalogTag: "COLLEZIONE FATTA A MANO",
@@ -531,8 +523,8 @@
                 heroTitle: "Authentic Crafts <br><em>& Marrakech Ceramics</em>",
                 heroDesc: "Sculptural decor items, ceramics and candle holders shaped by hand in traditional Tadelakt by Medina artisans.",
                 shopBtn: "SHOP COLLECTION",
-                featuredTag: "CURATED SELECTION",
-                featuredTitle: "Featured Products",
+                featuredTag: "THE FULL COLLECTION",
+                featuredTitle: "All Products",
                 seeAll: "VIEW ALL \u2192",
                 showAllProducts: "SHOW ALL PRODUCTS",
                 catalogTag: "HANDMADE COLLECTION",
@@ -643,15 +635,15 @@
             },
             {
                 id: 4,
-                nome: "Vaso Scultoreo Circle",
-                categoria: "CERAMICA SMALTATA",
-                prezzo: 28.00,
-                foto: "./assets/prodotti/vaso-scultoreo-circle/foto-1.jpg",
+                nome: "Tappeto colore panna e nero",
+                categoria: "TAPPETI E TESSILI",
+                prezzo: 160.00,
+                foto: "./assets/prodotti/Tappeto color panna e nero/Foto.1.jpeg",
                 stock: 2,
-                materiale: "Ceramica smaltata nera",
-                dimensioni: "",
-                altreFoto: [],
-                descrizione: "Un vaso decorativo dal profilo circolare e dal foro centrale distintivo, ideale come punto focale su una mensola o un mobile d’ingresso. La ceramica nera smaltata e la superficie lucida creano un contrasto raffinato con materiali naturali e ambienti dai toni chiari. È pensato come oggetto d’arredo scultoreo; verifica le misure prima dell’acquisto, perché non sono ancora state inserite nella scheda."
+                materiale: "Carpet",
+                dimensioni: "55 × 112 cm",
+                altreFoto: ["./assets/prodotti/Tappeto color panna e nero/Foto.2.jpeg"],
+                descrizione: "Un tappeto decorativo nei toni panna e nero, dalle dimensioni di 55 × 112 cm. L’abbinamento dei colori crea un contrasto elegante e versatile, perfetto per aggiungere carattere e un tocco ispirato all’artigianato marocchino a diversi ambienti della casa. Spedizione esclusa."
             }
         ,
         ];
@@ -660,7 +652,7 @@
             1: { nome: "Burgundy Wooden Frame Artwork", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "An elegant decorative artwork featuring a wooden frame and a carpet insert in warm cream and burgundy tones. Its refined colour contrast adds warmth and character to any interior. Shipping not included." },
             2: { nome: "Pair of Cream and Burgundy Rugs", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A pair of rugs in warm cream and burgundy tones, perfect for adding warmth and character to any space. Their elegant colour combination brings a welcoming feel and a touch of Moroccan-inspired style. Shipping not included." },
             3: { nome: "Rug", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A decorative rug measuring 55 × 112 cm, ideal for adding colour and personality to different spaces in the home. Its artisanal character evokes the charm of Moroccan textiles, making it a warm and distinctive finishing touch. Shipping not included." },
-            4: { nome: "Circle Sculptural Vase", categoria: "GLAZED CERAMICS", materiale: "Black glazed ceramic", descrizione: "Refined decorative vase in black glazed ceramic with a circular silhouette and an iconic central hole. Ultra-glossy finish." }
+            4: { nome: "Cream and Black Rug", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A decorative rug in cream and black, measuring 55 × 112 cm. Its elegant colour contrast adds character and a touch of Moroccan-inspired style to different spaces. Shipping not included." }
         ,
             5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." }
         };
@@ -816,7 +808,7 @@
         }
 
         function renderizzaGriglie() {
-            document.getElementById('home-featured-grid').innerHTML = databaseProdotti.slice(0, 4).map(creaCardHTML).join('');
+            document.getElementById('home-featured-grid').innerHTML = databaseProdotti.map(creaCardHTML).join('');
             document.getElementById('full-catalog-grid').innerHTML = databaseProdotti.map(creaCardHTML).join('');
         }
 
