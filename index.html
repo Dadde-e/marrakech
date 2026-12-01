@@ -37,7 +37,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Cinzel & Cormorant Garamond / Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -213,13 +213,60 @@
         .tchip strong{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#A95938;line-height:1.1}
         .tchip span{font-size:.7rem;color:#6E625A}
         @media (prefers-reduced-motion:reduce){.vhero img{animation:none}}
+
+        /* v7 */
+        .amp{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:1.3em;color:#E8B94F;display:inline-block;transform:translateY(.05em);margin-right:.04em;line-height:1}
+        .hslide img{opacity:1;animation:heroZoom 30s ease-in-out infinite alternate}
+        .pimg{padding:1.1rem}
+        .pimg::before,.tphoto::before{display:none}
+        .pimg img{border:1px solid rgba(201,150,43,.45);max-height:72vh}
+        .pcard:hover .pimg img{transform:scale(1.04)}
+        .arch-frame{height:auto;aspect-ratio:3/4;max-width:30rem;margin:0 auto}
+        .arch-frame img{object-position:center 30%;animation:gentle 24s ease-in-out infinite alternate}
+        @keyframes gentle{from{transform:scale(1)}to{transform:scale(1.05)}}
+        @media (prefers-reduced-motion:reduce){.hslide img,.arch-frame img{animation:none!important}}
+
+        /* v8 CTA viaggi */
+        .vcta{position:relative;overflow:hidden;background:#2A1E19}
+        .vcta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:gentle 26s ease-in-out infinite alternate}
+        .vctashade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,18,.78),rgba(70,28,18,.62) 50%,rgba(42,24,18,.85))}
+        .vcta em{font-family:'Playfair Display',serif;font-weight:400;color:#F0C987}
+        .vbtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:1rem;padding:1.5rem 3rem;color:#fff;font-weight:600;font-size:1rem;letter-spacing:.2em;border:1px solid #E8B94F;background:linear-gradient(135deg,#C46B44,#A95938 55%,#8E4930);animation:ctaPulse 2.8s infinite;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+        .vbtn:hover{transform:translateY(-4px) scale(1.03)}
+        .vbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);animation:ctaShine 4.5s infinite}
+        @keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(232,185,79,.55)}70%{box-shadow:0 0 0 22px rgba(232,185,79,0)}100%{box-shadow:0 0 0 0 rgba(232,185,79,0)}}
+        @keyframes ctaShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+        @media (max-width:640px){.vbtn{padding:1.2rem 1.6rem;font-size:.85rem;letter-spacing:.12em}}
+        @media (prefers-reduced-motion:reduce){.vcta>img,.vbtn,.vbtn::after{animation:none!important}}
+
+        /* v9 parti con noi */
+        .vpart{position:relative;overflow:hidden;color:#FBE9CF;background:radial-gradient(110% 120% at 12% 0%,#8E3A24,#4A1F17 72%)}
+        .vpart::before{content:"";position:absolute;inset:0;background-image:var(--zg);animation:drift 70s linear infinite}
+        .vpart>*{position:relative}
+        .vpart em{font-family:'Playfair Display',serif;font-weight:400;color:#F0C987}
+        .pass-wrap{max-width:25rem;margin:0 auto;width:100%}
+        .pass{background:#FFFBF4;color:#2A1E19;border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);animation:floaty 7s ease-in-out infinite alternate;
+          -webkit-mask:radial-gradient(circle 14px at 0 calc(100% - 7.5rem),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% calc(100% - 7.5rem),#0000 97%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 14px at 0 calc(100% - 7.5rem),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% calc(100% - 7.5rem),#0000 97%,#000) right/51% 100% no-repeat}
+        @keyframes floaty{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-10px) rotate(1deg)}}
+        .pk{font-family:'Cormorant Garamond',serif;font-size:5.2rem;line-height:.9;font-weight:500;color:#2A1E19}
+        .pm{font-size:.7rem;letter-spacing:.3em;color:#A95938;margin-top:.3rem}
+        .pline{height:0;border-top:2px dashed #C9962B;margin-top:.6rem}
+        .pbottom{height:7.5rem;border-top:2px dashed #E1CBA8;padding:1.1rem 1.75rem;display:flex;flex-direction:column;justify-content:space-between}
+        .pbar{height:2.4rem;background:repeating-linear-gradient(90deg,#2A1E19 0 2px,transparent 2px 5px,#2A1E19 5px 6px,transparent 6px 10px,#2A1E19 10px 13px,transparent 13px 16px)}
+        .vfeat{border:1px solid rgba(232,185,79,.4);background:rgba(255,255,255,.06);backdrop-filter:blur(3px);padding:1.8rem;text-align:center;transition:transform 1s cubic-bezier(.16,1,.3,1),border-color .5s}
+        .vfeat:hover{transform:translateY(-8px);border-color:#E8B94F}
+        .vfeat i{font-size:1.8rem;color:#E8B94F;margin-bottom:.9rem}
+        .vfeat h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;margin-bottom:.4rem}
+        .vfeat p{font-size:.9rem;font-weight:300;line-height:1.6;color:rgba(251,233,207,.9)}
+        @media (prefers-reduced-motion:reduce){.vpart::before,.pass{animation:none!important}}
     </style>
 </head>
 <body class="flex flex-col min-h-screen relative selection:bg-luxuryGold selection:text-white">
 
     <!-- TOP ANNOUNCEMENT BAR -->
     <div class="topbar text-xs tracking-[0.25em] uppercase py-2 text-center border-b border-line font-medium z-50 relative">
-        <span data-i18n="topBar">100% ARTIGANATO MAROCCHINO SELEZIONATO A MANO NELLA MEDINA — EDIZIONI LIMITATE</span>
+        <span data-i18n="topBar">100% ARTIGANATO MAROCCHINO COLLECTION HAND MADE — EDIZIONI LIMITATE</span>
     </div>
 
     <!-- NAVBAR -->
@@ -287,6 +334,7 @@
                 <span id="cart-total-price" class="font-serif text-base text-luxuryGold">€0.00</span>
             </div>
             <p data-i18n="shipNote" class="text-xs text-[#6E625A] font-light">Costi e tempi di spedizione da concordare su WhatsApp.</p>
+            <p data-i18n="availNote" class="text-xs text-luxuryGold font-medium">Da verificare: i prodotti potrebbero essere in pronta consegna o da ordinare.</p>
             <button id="open-checkout-btn" data-i18n="checkoutBtn" class="w-full bg-luxuryGold hover:bg-luxuryGoldHover text-white font-semibold py-3.5 px-4 text-xs tracking-[0.2em] uppercase transition">
                 PROCEDI ALLA CASSA
             </button>
@@ -313,6 +361,7 @@
                 <div class="p-4 bg-panel border border-line">
                     <div id="modal-total-price" class="flex justify-between text-xs tracking-widest text-ink font-serif"></div>
                 </div>
+                <p data-i18n="availNote" class="text-xs text-luxuryGold font-medium">Da verificare: i prodotti potrebbero essere in pronta consegna o da ordinare.</p>
                 <button type="button" id="whatsapp-order-btn" data-i18n="payCardBtn" class="w-full bg-luxuryGold hover:bg-luxuryGoldHover text-white font-semibold py-4 text-xs tracking-[0.2em] uppercase transition">
                     INVIA ORDINE SU WHATSAPP
                 </button>
@@ -414,19 +463,18 @@
             <div class="hero min-h-[100vh] -mt-24 pt-24 flex items-center px-6">
                 <div class="hslide" aria-hidden="true">
                     <img src="./assets/sito/img_homme.jpeg" alt="" fetchpriority="high" decoding="async">
-                    <img src="./assets/sito/img_home.png" alt="" decoding="async">
                 </div>
                 <div class="hshade"></div>
                 <div class="max-w-7xl mx-auto w-full py-20">
                     <div class="max-w-3xl space-y-7 text-white">
                         <div class="rise flex items-center gap-4"><span class="block w-10 h-px bg-[#E8B94F]"></span><span data-i18n="heroTag" class="text-xs tracking-[0.3em] uppercase text-[#F0D9B0]">LUSSO SILENZIOSO — MARRAKECH</span></div>
-                        <h1 data-i18n="heroTitle" class="rise font-cormorant font-medium text-5xl sm:text-7xl lg:text-8xl leading-[1.02]" style="animation-delay:.15s">Artigianato Autentico <br><em>& Ceramiche di Marrakech</em></h1>
-                        <p data-i18n="heroDesc" class="rise text-sm sm:text-base text-white/90 max-w-xl font-light leading-relaxed" style="animation-delay:.3s">Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.</p>
+                        <h1 data-i18n="heroTitle" class="rise font-cormorant font-medium text-5xl sm:text-7xl lg:text-8xl leading-[1.02]" style="animation-delay:.15s">Artigianato Autentico <br><em><span class="amp">&</span> Ceramiche di Marrakech</em></h1>
+                        <p data-i18n="heroDesc" class="rise text-lg sm:text-xl lg:text-2xl text-white max-w-2xl font-normal leading-relaxed" style="animation-delay:.3s;text-shadow:0 2px 14px rgba(0,0,0,.6)">Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.</p>
                         <div class="rise pt-4" style="animation-delay:.45s"><a href="#prodotti" data-i18n="shopBtn" class="cta-hero inline-block text-xs tracking-[0.3em] uppercase px-10 py-4">ESPLORA LA COLLEZIONE</a></div>
                     </div>
                 </div>
             </div>
-            <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ SOUK</span><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ SOUK</span></div></div>
+            <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ TAJINE ✦ SPEZIE ✦ SOUK</span><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ TAJINE ✦ SPEZIE ✦ SOUK</span></div></div>
 
             <ul class="trust max-w-none px-6 py-8 grid gap-6 sm:grid-cols-2 text-center">
                 <li class="space-y-2"><i class="fa-solid fa-hand-holding-heart text-xl" aria-hidden="true"></i><p data-i18n="trust1" class="text-sm text-[#4A3F38] font-light">Scelto di persona nei souk della Medina</p></li>
@@ -464,7 +512,7 @@
         <section id="view-chisiamo" class="page-view max-w-7xl mx-auto px-6 py-20"><!--cs-->
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div class="relative">
-                    <div class="arch-frame"><img src="./assets/sito/img_home.png" alt="Medina e paesaggi del Marocco" loading="lazy" onerror="mostraFallbackImmagine(this)"></div>
+                    <div class="arch-frame"><img src="./assets/sito/chisiamo.jpg" alt="Alesia Escape Marocco" loading="lazy" onerror="mostraFallbackImmagine(this)"></div>
                     <div class="absolute -bottom-6 -right-2 sm:right-6 bg-panel border border-luxuryGold/40 p-5 rounded-xl shadow-lg max-w-xs">
                         <div class="flex items-center gap-3 text-luxuryGold font-bold text-xs tracking-wider uppercase">
                             <i class="fa-brands fa-instagram text-xl"></i>
@@ -541,10 +589,50 @@
                     <span class="text-xs tracking-[0.35em] uppercase text-[#F0D9B0]">ALESIA ESCAPE MAROCCO</span>
                     <h1 class="font-cormorant font-medium text-5xl sm:text-7xl leading-[1.05]">Itinerario di viaggio <br><em>a Marrakech</em></h1>
                     <p class="text-sm sm:text-base text-white/90 font-light max-w-xl mx-auto leading-relaxed">Tra caffè storici, boutique di design, giardini segreti e serate nella Medina.</p>
-                    <button type="button" onclick="document.getElementById('tappe-viaggio-box').scrollIntoView({behavior:'smooth'})" class="cta-hero inline-block text-xs tracking-[0.3em] uppercase px-10 py-4">SCOPRI LE TAPPE</button>
+                    <div class="flex flex-wrap justify-center gap-4"><button type="button" onclick="document.getElementById('parti-con-noi').scrollIntoView({behavior:'smooth'})" class="cta-hero inline-block text-xs tracking-[0.3em] uppercase px-10 py-4" style="background:#E8B94F;color:#2A1E19">PARTI CON NOI · 12–16 MARZO</button><button type="button" onclick="document.getElementById('tappe-viaggio-box').scrollIntoView({behavior:'smooth'})" class="cta-hero inline-block text-xs tracking-[0.3em] uppercase px-10 py-4">SCOPRI LE TAPPE</button></div>
+                </div>
+            </div>
+            <div id="parti-con-noi" class="vpart">
+                <div class="max-w-6xl mx-auto px-6 py-24">
+                    <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-14 items-center">
+                        <div class="reveal space-y-6">
+                            <span class="text-xs sm:text-sm tracking-[0.4em] uppercase text-[#F0D9B0]">IL NOSTRO VIAGGIO • MARRAKECH</span>
+                            <h2 class="font-cormorant font-medium text-6xl sm:text-8xl leading-[1]">Parti <em>con noi</em></h2>
+                            <p class="text-xl sm:text-2xl font-light leading-relaxed text-white/95 max-w-xl">Un viaggio in cui parti direttamente con noi: ti facciamo da guida, con un programma costruito alla perfezione.</p>
+                            <p class="text-lg text-[#F0C987]">Se vuoi info scrivici, al resto ci pensiamo noi.</p>
+                        </div>
+                        <div class="reveal pass-wrap">
+                            <div class="pass">
+                                <div class="px-7 pt-7 pb-6">
+                                    <div class="flex justify-between text-[10px] tracking-[0.3em] uppercase text-[#A95938]"><span>Alesia Escape Marocco</span><span>Boarding pass</span></div>
+                                    <div class="flex items-center justify-between gap-4 mt-7">
+                                        <div><div class="pk">12</div><div class="pm">MARZO</div></div>
+                                        <div class="flex-1 text-center text-[#C9962B]"><i class="fa-solid fa-plane text-2xl"></i><div class="pline"></div></div>
+                                        <div class="text-right"><div class="pk">16</div><div class="pm">MARZO</div></div>
+                                    </div>
+                                    <div class="text-center mt-6 font-cormorant text-4xl font-medium">Marrakech <span class="text-[#A95938]">2027</span></div>
+                                </div>
+                                <div class="pbottom">
+                                    <p id="pc-count" class="text-[11px] tracking-[0.25em] uppercase text-[#A95938] text-center">Partenza 12 marzo 2027</p>
+                                    <div class="pbar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-6 mt-16"><div class="vfeat reveal" style="transition-delay:0ms"><i class="fa-solid fa-people-group"></i><h3>Partiamo insieme</h3><p>Dall’inizio alla fine ti accompagniamo noi, come guide.</p></div><div class="vfeat reveal" style="transition-delay:120ms"><i class="fa-solid fa-map-location-dot"></i><h3>Programma perfetto</h3><p>Un percorso costruito nei minimi dettagli, tappa dopo tappa.</p></div><div class="vfeat reveal" style="transition-delay:240ms"><i class="fa-solid fa-suitcase-rolling"></i><h3>Al resto ci pensiamo noi</h3><p>Tu scegli di partire, all’organizzazione pensiamo noi.</p></div></div>
+                    <div class="text-center mt-16 reveal">
+                        <a href="https://wa.me/393391290800?text=Ciao%2C%20vorrei%20info%20sul%20viaggio%20a%20Marrakech%20dal%2012%20al%2016%20marzo%202027" target="_blank" rel="noopener noreferrer" class="vbtn"><i class="fa-brands fa-whatsapp text-3xl"></i><span>RICHIEDI INFO SUL VIAGGIO</span></a>
+                    </div>
                 </div>
             </div>
             <div class="max-w-6xl mx-auto px-6 py-20 space-y-24" id="tappe-viaggio-box">
+                <div class="reveal text-center max-w-3xl mx-auto -mb-6">
+                    <span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">ESEMPIO DI ITINERARIO</span>
+                    <h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink mt-2">Il vostro viaggio, tappa per tappa</h2>
+                    <div class="orn"><i class="fa-solid fa-diamond text-[9px]"></i></div>
+                    <p class="mt-6 text-sm sm:text-base text-[#4A3F38] leading-relaxed border border-[#C9962B]/60 bg-[#FFFDF8] px-6 py-4"><i class="fa-solid fa-circle-info text-luxuryGold mr-2"></i>Questo è un <strong class="font-medium">itinerario ipotetico</strong> del vostro viaggio a Marrakech: non è il programma del viaggio <strong class="font-medium">“Parti con noi”</strong>.</p>
+                </div>
+                
                 <article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto"><img src="./assets/viaggi/bacha-coffee.jpg" alt="Bacha Coffee" loading="lazy" decoding="async"><span class="tnum">01</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 01 • MATTINA</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Bacha Coffee</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Il caffè più celebre di Marrakech: miscele pregiate dal mondo in una cornice storica raffinata.</p><ul class="tlist"><li><i class="fa-solid fa-clock" aria-hidden="true"></i><span><b>Ingresso mattutino:</b> la coda inizia già alle 8:00/8:30.</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span><b>Tempistiche:</b> evita attese lunghe per non ritardare le tappe successive.</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span><b>Esperienza:</b> un’atmosfera unica che ripaga ampiamente l’attesa.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/zarib.jpg" alt="Soufiane Zarib" loading="lazy" decoding="async"><span class="tnum">02</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 02 • DESIGN & ARTIGIANATO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Soufiane Zarib</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Showroom di arredi e tappeti iconici a soli 200 metri dal Bacha Coffee (5 minuti a piedi).</p><ul class="tlist"><li><i class="fa-solid fa-rug" aria-hidden="true"></i><span><b>Acquisto tappeti:</b> prezzi elevati: valutiamo insieme alternative più convenienti.</span></li><li><i class="fa-solid fa-door-open" aria-hidden="true"></i><span><b>Ingresso:</b> suonare al portone marrone chiuso (8:30–19:00).</span></li><li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><b>Nota professionale:</b> tappa imperdibile per l’attinenza al vostro lavoro.</span></li><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><b>Indirizzo:</b> J2M5+63V, Rue Marrakech.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto tempty"><span class="tnum">03</span><i class="fa-solid fa-diamond"></i></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 03 • PASSEGGIATA & SHOPPING</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Rue Dar el Bacha</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Tornate verso Bacha Coffee e percorrete una delle vie più eleganti della Medina, ricca di negozi e boutique selezionate.</p><ul class="tlist"><li><i class="fa-solid fa-palette" aria-hidden="true"></i><span><b>Gallerie Dar El Bacha:</b> antiquariato, arte e pezzi unici.</span></li><li><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span><b>Fenna Marrakech:</b> moda, accessori e design locale.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/le-jardin.jpg" alt="Pranzo presso Le Jardin" loading="lazy" decoding="async"><span class="tnum">04</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 04 • PAUSA PRANZO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Pranzo presso Le Jardin</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Un’oasi verde nascosta al civico 32 di Souk Sidi Abdelaziz, nel cuore della Medina.</p><ul class="tlist"><li><i class="fa-solid fa-landmark" aria-hidden="true"></i><span><b>Riad del XVI secolo:</b> dimora storica ristrutturata in giardino all’aperto.</span></li><li><i class="fa-solid fa-leaf" aria-hidden="true"></i><span><b>Design iconico:</b> piastrelle verdi zellige, banani e piante tropicali.</span></li><li><i class="fa-solid fa-couch" aria-hidden="true"></i><span><b>Atmosfera rilassante:</b> angoli salotto immersi nel verde con tartaruga residente.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto"><img src="./assets/viaggi/terrasse-des-epices.jpg" alt="Terrasse des Épices" loading="lazy" decoding="async"><span class="tnum">05</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 05 • POMERIGGIO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Terrasse des Épices</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Pausa dolce, ceramiche selezionate e un drink panoramico.</p><ul class="tlist"><li><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i><span><b>Pausa dolce:</b> ottimi dolciumi tipici marocchini sotto la scalinata del ristorante.</span></li><li><i class="fa-solid fa-vase" aria-hidden="true"></i><span><b>Ceramiche selezionate:</b> negozio nell’androne; chiama Angelica per consulenza in videochiamata.</span></li><li><i class="fa-solid fa-martini-glass" aria-hidden="true"></i><span><b>Drink panoramico:</b> accesso in terrazza soggetto a disponibilità al momento.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/jardin-secret.jpg" alt="Le Jardin Secret" loading="lazy" decoding="async"><span class="tnum">06</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 06 • CULTURA & NATURA</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Le Jardin Secret</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">A soli 150 metri dalla Terrasse des Épices (2 minuti a piedi): giardini islamici rigogliosi e palazzi storici.</p><ul class="tlist"><li><i class="fa-solid fa-clock" aria-hidden="true"></i><span><b>Consiglio orario:</b> se si è fatto troppo tardi, consigliamo di saltare questa tappa.</span></li></ul><div class="flex flex-wrap gap-3 pt-2"><div class="tchip"><strong>100 MAD</strong><span>Biglietto (~10 €) all’ingresso</span></div><div class="tchip"><strong>45–60 min</strong><span>Tempo di visita consigliato</span></div></div></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto tempty"><span class="tnum">07</span><i class="fa-solid fa-diamond"></i></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 07 • PAUSA & PREPARAZIONE</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Rientro al Riad</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Dopo Le Jardin Secret, rientrate al vostro Riad per rilassarvi e prepararvi con calma per la serata.</p><ul class="tlist"><li><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i><span><b>Punto di riferimento navigatore:</b> Le Foundouk.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/dar-soukkar.jpg" alt="Dar Soukkar" loading="lazy" decoding="async"><span class="tnum">08</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 08 • CENA & SPETTACOLO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Dar Soukkar</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Uno dei ristoranti-spettacolo più iconici di Marrakech, ricavato dai resti di un antico zuccherificio.</p><ul class="tlist"><li><i class="fa-solid fa-fire" aria-hidden="true"></i><span><b>Show dal vivo:</b> danzatrici orientali, musicisti Gnawa, artisti del fuoco e acrobati.</span></li><li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span><b>Menù fisso completo:</b> antipasto, primo, secondo e dolce.</span></li><li><i class="fa-solid fa-euro-sign" aria-hidden="true"></i><span><b>Costo cena:</b> 70 € a persona (bevande escluse).</span></li></ul></div></article>
             </div>
             <div class="vetrina-sec">
@@ -553,10 +641,23 @@
                     <div class="grid md:grid-cols-3 gap-8"><div class="reveal pcard p-6 text-center" style="transition-delay:0ms"><i class="fa-solid fa-shirt text-2xl text-luxuryGold mb-3"></i><h3 class="font-cormorant text-2xl font-medium text-ink mb-2">Dress code elegante</h3><p class="text-sm text-[#4A3F38] font-light leading-relaxed">Per gli uomini sono vietati pantaloncini, maniche corte e sandali.</p></div><div class="reveal pcard p-6 text-center" style="transition-delay:120ms"><i class="fa-solid fa-taxi text-2xl text-luxuryGold mb-3"></i><h3 class="font-cormorant text-2xl font-medium text-ink mb-2">Taxi andata e ritorno</h3><p class="text-sm text-[#4A3F38] font-light leading-relaxed">Prelievo ore 20:00–20:15 al punto d’incontro; pagamento diretto al tassista.</p></div><div class="reveal pcard p-6 text-center" style="transition-delay:240ms"><i class="fa-solid fa-calendar-check text-2xl text-luxuryGold mb-3"></i><h3 class="font-cormorant text-2xl font-medium text-ink mb-2">Prenotazione</h3><p class="text-sm text-[#4A3F38] font-light leading-relaxed">Prenotazione anticipata obbligatoria per assicurare il tavolo e il transfer.</p></div></div>
                 </div>
             </div>
-            <div class="max-w-3xl mx-auto px-6 py-20 text-center space-y-6 reveal">
-                <h2 class="font-cormorant text-5xl sm:text-6xl font-medium text-ink">Buon viaggio a Marrakech!</h2>
-                <p class="text-sm text-[#4A3F38] font-light">Vuoi un itinerario su misura, con riad selezionati ed esperienze locali? Scrivici su WhatsApp.</p>
-                <a href="https://wa.me/393391290800?text=Ciao%2C%20vorrei%20informazioni%20sui%20viaggi%20a%20Marrakech" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-luxuryGold text-white px-10 py-4 text-xs tracking-[0.2em] uppercase font-semibold"><i class="fa-brands fa-whatsapp text-base"></i>ORGANIZZA IL TUO VIAGGIO</a>
+            <div class="vcta reveal">
+                <img src="./assets/viaggi/dar-soukkar.jpg" alt="" loading="lazy" decoding="async">
+                <div class="vctashade"></div>
+                <div class="relative z-10 max-w-4xl mx-auto px-6 py-24 sm:py-32 text-center text-white space-y-8">
+                    <span class="text-xs sm:text-sm tracking-[0.4em] uppercase text-[#F0D9B0]">VIAGGI SU MISURA</span>
+                    <h2 class="font-cormorant font-medium text-5xl sm:text-7xl leading-[1.05]">Buon viaggio <br><em>a Marrakech!</em></h2>
+                    <p class="text-xl sm:text-2xl font-light leading-relaxed max-w-2xl mx-auto" style="text-shadow:0 2px 14px rgba(0,0,0,.6)">Vuoi un itinerario su misura, con riad selezionati ed esperienze locali? <span class="text-[#F0C987] font-normal">Scrivici su WhatsApp.</span></p>
+                    <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm tracking-[0.15em] uppercase text-[#F0D9B0]">
+                        <span><i class="fa-solid fa-house-chimney-window mr-2"></i>Riad selezionati</span>
+                        <span><i class="fa-solid fa-compass mr-2"></i>Esperienze locali</span>
+                        <span><i class="fa-solid fa-route mr-2"></i>Itinerari su misura</span>
+                    </div>
+                    <div class="pt-4">
+                        <a href="https://wa.me/393391290800?text=Ciao%2C%20vorrei%20informazioni%20sui%20viaggi%20a%20Marrakech" target="_blank" rel="noopener noreferrer" class="vbtn"><i class="fa-brands fa-whatsapp text-3xl"></i><span>ORGANIZZA IL TUO VIAGGIO</span></a>
+                        <p class="text-xs tracking-[0.2em] uppercase text-white/80 mt-5">Rispondiamo in tempi rapidi · +39 339 129 0800</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -592,7 +693,7 @@
         // DIZIONARIO TRADUZIONI (IT / EN)
         const i18n = {
             it: {
-                topBar: "100% ARTIGANATO MAROCCHINO SELEZIONATO A MANO NELLA MEDINA — EDIZIONI LIMITATE",
+                topBar: "100% ARTIGANATO MAROCCHINO COLLECTION HAND MADE — EDIZIONI LIMITATE",
                 subTitle: "ARTIGIANATO AUTENTICO",
                 navHome: "HOME",
                 navCol: "COLLEZIONE",
@@ -617,7 +718,7 @@
                 specShip: "Spedizioni:",
                 specShipVal: "Costi e tempi da concordare",
                 heroTag: "LUSSO SILENZIOSO — MARRAKECH",
-                heroTitle: "Artigianato Autentico <br><em>& Ceramiche di Marrakech</em>",
+                heroTitle: "Artigianato Autentico <br><em><span class='amp'>&</span> Ceramiche di Marrakech</em>",
                 heroDesc: "Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.",
                 shopBtn: "ESPLORA LA COLLEZIONE",
                 featuredTag: "COLLEZIONE COMPLETA",
@@ -635,6 +736,7 @@
                 docTitle: "ALESIA ESCAPE MAROCCO — Artigianato Autentico Marocchino",
                 trust1: "Scelto di persona nei souk della Medina", trust3: "Assistenza diretta su WhatsApp",
                 shipNote: "Costi e tempi di spedizione da concordare su WhatsApp.",
+                availNote: "Da verificare: i prodotti potrebbero essere in pronta consegna o da ordinare.",
                 footBlurb: "Artigianato marocchino scelto a mano nella Medina di Marrakech.", footShipTitle: "Spedizioni",
                 footShipText: "Costi e tempi di spedizione da concordare direttamente con noi.", footContactTitle: "Contatti",
                 rights: "© 2026 ALESIA ESCAPE MAROCCO. TUTTI I DIRITTI RISERVATI.",
@@ -653,7 +755,7 @@
                 phName: "NOME E COGNOME *", phEmail: "EMAIL *", phPhone: "TELEFONO *", phCity: "CITTÀ E CAP *", phAddress: "INDIRIZZO DI SPEDIZIONE COMPLETO *", phNotes: "NOTE PER IL CORRIERE (OPZIONALE)"
             },
             en: {
-                topBar: "100% HAND-SELECTED MOROCCAN CRAFTSMANSHIP — LIMITED EDITIONS",
+                topBar: "100% MOROCCAN CRAFTSMANSHIP — COLLECTION HAND MADE — LIMITED EDITIONS",
                 subTitle: "AUTHENTIC HANDICRAFTS",
                 navHome: "HOME",
                 navCol: "COLLECTION",
@@ -678,7 +780,7 @@
                 specShip: "Shipping:",
                 specShipVal: "Shipping costs and delivery times to be agreed",
                 heroTag: "QUIET LUXURY — MARRAKECH",
-                heroTitle: "Authentic Crafts <br><em>& Marrakech Ceramics</em>",
+                heroTitle: "Authentic Crafts <br><em><span class='amp'>&</span> Marrakech Ceramics</em>",
                 heroDesc: "Sculptural decor items, ceramics and candle holders shaped by hand in traditional Tadelakt by Medina artisans.",
                 shopBtn: "SHOP COLLECTION",
                 featuredTag: "THE FULL COLLECTION",
@@ -696,6 +798,7 @@
                 docTitle: "ALESIA ESCAPE MAROCCO — Authentic Moroccan Handicrafts",
                 trust1: "Personally selected in the Medina souks", trust3: "Direct support on WhatsApp",
                 shipNote: "Shipping costs and delivery times to be agreed on WhatsApp.",
+                availNote: "To be confirmed: items may be ready to ship or made to order.",
                 footBlurb: "Moroccan handicrafts hand-picked in the Medina of Marrakech.", footShipTitle: "Shipping",
                 footShipText: "Shipping costs and delivery times to be agreed directly with us.", footContactTitle: "Contact",
                 rights: "© 2026 ALESIA ESCAPE MAROCCO. ALL RIGHTS RESERVED.",
@@ -744,7 +847,7 @@
         // DATABASE PRODOTTI
         const databaseProdotti = [{
                 id: 1,
-                nome: "Quadro in legno Burgundy",
+                nome: "Inserti con tappeto in legno Burgundy",
                 categoria: "ARTE E DECORAZIONE",
                 prezzo: 430.00,
                 foto: "./assets/prodotti/Quadro in legno burgundy/Foto.1.jpeg",
@@ -805,7 +908,7 @@
             },
             {
                 id: 6,
-                nome: "Tappeto con cornice in legno nero opaco",
+                nome: "Inserti con tappeto in legno nero opaco",
                 categoria: "ARTE E DECORAZIONE",
                 prezzo: 450.00,
                 foto: "./assets/prodotti/cornice in legno  nero opaco/Foto.1.jpeg",
@@ -817,7 +920,7 @@
             },
             {
                 id: 7,
-                nome: "Federa",
+                nome: "Federa di cuscini",
                 categoria: "TESSILI",
                 prezzo: 80.00,
                 foto: "./assets/prodotti/Federe/Foto.1.jpeg",
@@ -860,13 +963,13 @@
         ];
 
         const prodottiEN = {
-            1: { nome: "Burgundy Wooden Frame Artwork", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "An elegant decorative artwork featuring a wooden frame and a carpet insert in warm cream and burgundy tones. Its refined colour contrast adds warmth and character to any interior. Shipping not included." },
+            1: { nome: "Carpet Inserts in Burgundy Wood Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "An elegant decorative artwork featuring a wooden frame and a carpet insert in warm cream and burgundy tones. Its refined colour contrast adds warmth and character to any interior. Shipping not included." },
             2: { nome: "Pair of Cream and Burgundy Rugs", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A pair of rugs in warm cream and burgundy tones, perfect for adding warmth and character to any space. Their elegant colour combination brings a welcoming feel and a touch of Moroccan-inspired style. Shipping not included." },
             3: { nome: "Rug", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A decorative rug measuring 55 × 112 cm, ideal for adding colour and personality to different spaces in the home. Its artisanal character evokes the charm of Moroccan textiles, making it a warm and distinctive finishing touch. Shipping not included." },
             4: { nome: "Cream and Black Rug", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A decorative rug in cream and black, measuring 55 × 112 cm. Its elegant colour contrast adds character and a touch of Moroccan-inspired style to different spaces. Shipping not included." }
         ,
             5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." },
-            6: { nome: "Rug with Matte Black Wooden Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A decorative rug enhanced by a matte black wooden frame, highlighting the contrast between the textile texture and the clean frame finish. Measuring 81 × 133 cm, it makes a distinctive statement piece for any wall. Shipping not included." },
+            6: { nome: "Carpet Inserts in Matte Black Wood Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A decorative rug enhanced by a matte black wooden frame, highlighting the contrast between the textile texture and the clean frame finish. Measuring 81 × 133 cm, it makes a distinctive statement piece for any wall. Shipping not included." },
             7: { nome: "Cushion Cover", categoria: "TEXTILES", materiale: "Fabric", descrizione: "Decorative cushion cover measuring 49 × 49 cm, available in four designs. The listed price is for one cushion cover only, not a pair. Choose your preferred design before adding it to the cart. Shipping not included." },
             8: { nome: "Black Frame with Carpet Squares", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "Decorative wall piece featuring a black frame with carpet squares, ideal for adding character and an artisanal touch to your interior. Size: 117 × 117 cm. Price: €600, shipping not included. This item is not available for immediate delivery and is made to order. Please allow approximately 20 days for preparation, plus shipping time." },
             9: { nome: "Set of Four Filled Cushions", categoria: "TEXTILES", materiale: "Fabric and filling", descrizione: "A set of four filled cushions designed to add comfort and a decorative touch to your sofa, bed or seating area. Each cushion measures 49 × 49 cm and features a style inspired by Moroccan textiles, perfect for creating a warm and inviting space. The price is for the complete set of four cushions. Shipping not included." }
@@ -1127,7 +1230,8 @@
                 note ? `Note per il corriere: ${note}` : '',
                 '', 'PRODOTTI', ...righeProdotti, '',
                 `Subtotale: €${subtotale.toFixed(2)}`,
-                `TOTALE: €${totale.toFixed(2)}`
+                `TOTALE: €${totale.toFixed(2)}`,
+                '', 'NOTA: da verificare se i prodotti sono in pronta consegna o da ordinare.'
             ].filter(Boolean).join('\n');
             const url = 'https://wa.me/393391290800?text=' + encodeURIComponent(messaggio);
             
@@ -1215,6 +1319,11 @@
             const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 }) : null;
             window.attivaReveal = () => document.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
             attivaReveal();
+        })();
+        (function () {
+            const el = document.getElementById('pc-count'); if (!el) return;
+            const g = Math.ceil((new Date(2027, 2, 12) - new Date()) / 864e5);
+            if (g > 0) el.textContent = 'Mancano ' + g + (g === 1 ? ' giorno' : ' giorni') + ' alla partenza';
         })();
     </script>
 </body>
