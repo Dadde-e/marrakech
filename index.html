@@ -625,6 +625,19 @@
                 altreFoto: [],
                 descrizione: "Un vaso decorativo dal profilo circolare e dal foro centrale distintivo, ideale come punto focale su una mensola o un mobile d’ingresso. La ceramica nera smaltata e la superficie lucida creano un contrasto raffinato con materiali naturali e ambienti dai toni chiari. È pensato come oggetto d’arredo scultoreo; verifica le misure prima dell’acquisto, perché non sono ancora state inserite nella scheda."
             }
+        ,
+            {
+                id: 5,
+                nome: "Coppia di quadri legno burgundy",
+                categoria: "ARTE E DECORAZIONE",
+                prezzo: 750.00,
+                foto: "./assets/prodotti/Coppia di quadri legno burgundy/Foto.1.jpeg",
+                stock: 2,
+                materiale: "Legno e carpet",
+                dimensioni: "81 × 133 cm ciascun quadro",
+                altreFoto: [],
+                descrizione: "Una coppia di quadri decorativi coordinati, con cornice in legno e inserti in carpet nelle tonalità panna e burgundy. Due elementi raffinati che insieme creano un effetto armonioso e donano carattere alla parete, con un richiamo all'artigianato marocchino. Spedizione esclusa."
+            }
         ];
 
         const prodottiEN = {
@@ -632,6 +645,8 @@
             2: { nome: "Berber Tadelakt Candlestick", categoria: "SCULPTURAL CERAMICS", materiale: "White Tadelakt", descrizione: "Sculptural Berber candlestick handmade in Morocco with a white Tadelakt finish. A unique piece that blends ethnic tradition with minimalist design." },
             3: { nome: "Black Tadelakt Candlestick", categoria: "HANDCRAFTED LIGHTING", materiale: "Black Tadelakt (lime)", descrizione: "Exclusive sculptural candle holder, handmade. Openwork silhouette inspired by Berber design with a matte black lime finish." },
             4: { nome: "Circle Sculptural Vase", categoria: "GLAZED CERAMICS", materiale: "Black glazed ceramic", descrizione: "Refined decorative vase in black glazed ceramic with a circular silhouette and an iconic central hole. Ultra-glossy finish." }
+        ,
+            5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." }
         };
         const L = (p, c) => (linguaCorrente === 'en' && prodottiEN[p.id] && prodottiEN[p.id][c]) || p[c];
         const t = k => (i18n[linguaCorrente] && i18n[linguaCorrente][k]) || i18n.it[k] || k;
