@@ -245,12 +245,12 @@
                     </div>
 
                     <div class="border-t border-b border-line py-4 space-y-3 text-xs text-[#6E625A] font-light">
-                        <div class="flex gap-3"><span data-i18n="specType" class="w-32 shrink-0 text-[#6E625A] uppercase tracking-wider">Tipo:</span> <span id="modal-spec-type" class="text-ink">Artigianato di Marrakech</span></div>
-                        <div id="modal-spec-mat-row" class="hidden gap-3"><span data-i18n="specMat" class="w-32 shrink-0 text-[#6E625A] uppercase tracking-wider">Materiale:</span> <span id="modal-spec-mat" class="text-ink"></span></div>
-                        <div id="modal-spec-dim-row" class="hidden gap-3"><span data-i18n="specDim" class="w-32 shrink-0 text-[#6E625A] uppercase tracking-wider">Dimensioni:</span> <span id="modal-spec-dim" class="text-ink"></span></div>
-                        <div class="flex"><span data-i18n="specOrig" class="w-32 text-[#6E625A] uppercase tracking-wider">Origine:</span> <span data-i18n="specOrigVal" class="text-ink">Medina di Marrakech, Marocco</span></div>
-                        <div class="flex"><span data-i18n="specCraft" class="w-32 text-[#6E625A] uppercase tracking-wider">Lavorazione:</span> <span data-i18n="specCraftVal" class="text-ink">100% Fatto a mano da maestri artigiani</span></div>
-                        <div class="flex"><span data-i18n="specShip" class="w-32 text-[#6E625A] uppercase tracking-wider">Spedizioni:</span> <span data-i18n="specShipVal" class="text-ink">Costi e tempi da concordare</span></div>
+                        <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specType" class="text-[#6E625A] uppercase tracking-wider">Tipo:</span> <span id="modal-spec-type" class="text-ink min-w-0">Artigianato di Marrakech</span></div>
+                        <div id="modal-spec-mat-row" class="hidden grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specMat" class="text-[#6E625A] uppercase tracking-wider">Materiale:</span> <span id="modal-spec-mat" class="text-ink min-w-0"></span></div>
+                        <div id="modal-spec-dim-row" class="hidden grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specDim" class="text-[#6E625A] uppercase tracking-wider">Dimensioni:</span> <span id="modal-spec-dim" class="text-ink min-w-0"></span></div>
+                        <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specOrig" class="text-[#6E625A] uppercase tracking-wider">Origine:</span> <span data-i18n="specOrigVal" class="text-ink min-w-0">Medina di Marrakech, Marocco</span></div>
+                        <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specCraft" class="text-[#6E625A] uppercase tracking-wider">Lavorazione:</span> <span data-i18n="specCraftVal" class="text-ink min-w-0">100% Fatto a mano da maestri artigiani</span></div>
+                        <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specShip" class="text-[#6E625A] uppercase tracking-wider">Spedizioni:</span> <span data-i18n="specShipVal" class="text-ink min-w-0">Costi e tempi da concordare</span></div>
                     </div>
 
                     <p data-i18n="uniqueNote" class="text-xs italic leading-relaxed text-[#6E625A] border-l-2 border-luxuryGold/50 pl-3">
@@ -785,7 +785,7 @@
             [['mat', L(p, 'materiale')], ['dim', p.dimensioni]].forEach(([k, v]) => {
                 document.getElementById('modal-spec-' + k).textContent = v || (k === 'dim' ? t('dimAsk') : '');
                 document.getElementById('modal-spec-' + k + '-row').classList.toggle('hidden', !v && k !== 'dim');
-                document.getElementById('modal-spec-' + k + '-row').classList.toggle('flex', !!v || k === 'dim');
+                document.getElementById('modal-spec-' + k + '-row').classList.toggle('grid', !!v || k === 'dim');
             });
             const msgWa = encodeURIComponent(`Buongiorno, vorrei informazioni sul prodotto: ${p.nome} (€${p.prezzo.toFixed(2)})`);
             document.getElementById('modal-whatsapp-btn').href = `https://wa.me/393391290800?text=${msgWa}`;
