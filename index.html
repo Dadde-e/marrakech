@@ -235,9 +235,12 @@
                         €0.00
                     </div>
 
-                    <p id="modal-product-description" class="text-sm leading-relaxed text-[#4A3F38] font-light">
-                        --
-                    </p>
+                    <p id="modal-product-description" class="text-sm leading-relaxed text-[#4A3F38] font-light">--</p>
+                    <div id="modal-variant-picker" class="hidden space-y-3">
+                        <p class="text-xs tracking-[0.15em] uppercase text-ink font-semibold">Scegli il modello</p>
+                        <div id="modal-variant-options" class="grid grid-cols-4 gap-2"></div>
+                        <p class="text-xs text-luxuryGold font-medium">Il prezzo si riferisce a una sola federa.</p>
+                    </div>
                     <div class="grid grid-cols-3 gap-2" aria-label="Caratteristiche del prodotto">
                         <div class="product-benefit"><i class="fa-solid fa-hands" aria-hidden="true"></i><span data-i18n="detailHandmade">Lavorazione artigianale</span></div>
                         <div class="product-benefit"><i class="fa-solid fa-house" aria-hidden="true"></i><span data-i18n="detailDecor">Design d’arredo</span></div>
@@ -656,8 +659,25 @@
                 dimensioni: "81 × 133 cm",
                 altreFoto: [],
                 descrizione: "Un tappeto decorativo impreziosito da una cornice in legno nero opaco, che valorizza il contrasto tra la texture del tessuto e la finitura essenziale della cornice. Con le sue dimensioni di 81 × 133 cm, è un elemento d’arredo dal carattere deciso, ideale per dare personalità a una parete. Spedizione esclusa."
+            },
+            {
+                id: 7,
+                nome: "Federa",
+                categoria: "TESSILI",
+                prezzo: 80.00,
+                foto: "./assets/prodotti/Federe/Foto.1.jpeg",
+                stock: 2,
+                materiale: "Tessuto",
+                dimensioni: "49 × 49 cm",
+                altreFoto: ["./assets/prodotti/Federe/Foto.2.jpeg", "./assets/prodotti/Federe/Foto.3.jpeg", "./assets/prodotti/Federe/Foto.4.jpeg"],
+                varianti: [
+                    { id: "modello-1", nome: "Modello 1", foto: "./assets/prodotti/Federe/Foto.1.jpeg" },
+                    { id: "modello-2", nome: "Modello 2", foto: "./assets/prodotti/Federe/Foto.2.jpeg" },
+                    { id: "modello-3", nome: "Modello 3", foto: "./assets/prodotti/Federe/Foto.3.jpeg" },
+                    { id: "modello-4", nome: "Modello 4", foto: "./assets/prodotti/Federe/Foto.4.jpeg" }
+                ],
+                descrizione: "Federa decorativa di 49 × 49 cm, disponibile in quattro modelli. Il prezzo indicato è riferito a una singola federa, non a una coppia. Scegli il modello che preferisci prima di aggiungerla al carrello. Spedizione esclusa."
             }
-        ,
         ];
 
         const prodottiEN = {
@@ -667,7 +687,8 @@
             4: { nome: "Cream and Black Rug", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A decorative rug in cream and black, measuring 55 × 112 cm. Its elegant colour contrast adds character and a touch of Moroccan-inspired style to different spaces. Shipping not included." }
         ,
             5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." },
-            6: { nome: "Rug with Matte Black Wooden Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A decorative rug enhanced by a matte black wooden frame, highlighting the contrast between the textile texture and the clean frame finish. Measuring 81 × 133 cm, it makes a distinctive statement piece for any wall. Shipping not included." }
+            6: { nome: "Rug with Matte Black Wooden Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A decorative rug enhanced by a matte black wooden frame, highlighting the contrast between the textile texture and the clean frame finish. Measuring 81 × 133 cm, it makes a distinctive statement piece for any wall. Shipping not included." },
+            7: { nome: "Cushion Cover", categoria: "TEXTILES", materiale: "Fabric", descrizione: "Decorative cushion cover measuring 49 × 49 cm, available in four designs. The listed price is for one cushion cover only, not a pair. Choose your preferred design before adding it to the cart. Shipping not included." }
         };
         const L = (p, c) => (linguaCorrente === 'en' && prodottiEN[p.id] && prodottiEN[p.id][c]) || p[c];
         const t = k => (i18n[linguaCorrente] && i18n[linguaCorrente][k]) || i18n.it[k] || k;
@@ -679,32 +700,37 @@
                 return raw.map(r => {
                     const p = databaseProdotti.find(x => x.id === r.id);
                     const q = p ? Math.min(parseInt(r.quantita) || 0, p.stock) : 0;
-                    return q > 0 ? { ...p, quantita: q } : null;
+                    if (!p || q <= 0) return null;
+                    const v = r.variante && p.varianti ? p.varianti.find(x => x.id === r.variante) : null;
+                    return { ...p, quantita: q, variante: v ? v.id : null, varianteNome: v ? v.nome : null, foto: v ? v.foto : p.foto };
                 }).filter(Boolean);
             } catch (e) { return []; }
         }
         let carrello = leggiCarrello();
 
         function salvaCarrello() {
-            try { localStorage.setItem('souk_carrello', JSON.stringify(carrello.map(({ id, quantita }) => ({ id, quantita })))); } catch (e) {}
+            try { localStorage.setItem('souk_carrello', JSON.stringify(carrello.map(i => ({ id: i.id, quantita: i.quantita, ...(i.variante ? { variante: i.variante } : {}) })))); } catch (e) {}
             aggiornaInterfacciaCarrello();
         }
 
-        function aggiungiAlCarrello(idProdotto, quantita = 1) {
+        function aggiungiAlCarrello(idProdotto, quantita = 1, variante = null) {
             const p = databaseProdotti.find(prod => prod.id === idProdotto);
             if (!p) return;
-            const es = carrello.find(item => item.id === idProdotto);
+            if (p.varianti && !variante) return apriModalProdotto(idProdotto);
+            const es = carrello.find(item => item.id === idProdotto && (item.variante || null) === variante);
             if ((es ? es.quantita : 0) + quantita > p.stock) return mostraToast(t('maxQty'));
-            if (es) { es.quantita += quantita; } else { carrello.push({ ...p, quantita }); }
+            const v = variante && p.varianti ? p.varianti.find(x => x.id === variante) : null;
+            if (es) es.quantita += quantita;
+            else carrello.push({ ...p, variante: v ? v.id : null, varianteNome: v ? v.nome : null, foto: v ? v.foto : p.foto, quantita });
             salvaCarrello();
             mostraToast(t('added'), true);
         }
 
-        function modificaQuantita(idProdotto, variaz) {
-            const item = carrello.find(i => i.id === idProdotto);
+        function modificaQuantita(idProdotto, variaz, variante = null) {
+            const item = carrello.find(i => i.id === idProdotto && (i.variante || null) === variante);
             if (item) {
                 item.quantita = Math.min(item.quantita + variaz, item.stock);
-                if (item.quantita <= 0) carrello = carrello.filter(i => i.id !== idProdotto);
+                if (item.quantita <= 0) carrello = carrello.filter(i => !(i.id === idProdotto && (i.variante || null) === variante));
                 salvaCarrello();
             }
         }
@@ -740,15 +766,15 @@
                 <div class="flex items-center gap-4 bg-panel p-3 border border-line">
                     <button type="button" onclick="chiudiCarrello(); apriModalProdotto(${i.id})" class="shrink-0"><img src="${i.foto}" alt="${L(i,'nome')}" loading="lazy" onerror="mostraFallbackImmagine(this)" class="w-12 h-14 object-contain bg-[#F4EEE7]"></button>
                     <div class="flex-grow">
-                        <h4 class="text-xs text-ink font-medium tracking-wide">${L(i,'nome')}</h4>
+                        <h4 class="text-xs text-ink font-medium tracking-wide">${L(i,'nome')}</h4>${i.varianteNome ? '<div class="text-[11px] text-[#6E625A] mt-1">' + i.varianteNome + '</div>' : ''}
                         <div class="text-luxuryGold text-xs font-serif mt-1">€${i.prezzo.toFixed(2)}</div>
                         <div class="flex items-center gap-2 mt-2">
-                            <button onclick="modificaQuantita(${i.id}, -1)" class="w-5 h-5 bg-white text-[#4A3F38] text-xs flex items-center justify-center border border-line">-</button>
+                            <button onclick="modificaQuantita(${i.id}, -1, ${i.variante ? "'" + i.variante + "'" : 'null'})" class="w-5 h-5 bg-white text-[#4A3F38] text-xs flex items-center justify-center border border-line">-</button>
                             <span class="text-xs text-[#4A3F38]">${i.quantita}</span>
-                            <button onclick="modificaQuantita(${i.id}, 1)" class="w-5 h-5 bg-white text-[#4A3F38] text-xs flex items-center justify-center border border-line">+</button>
+                            <button onclick="modificaQuantita(${i.id}, 1, ${i.variante ? "'" + i.variante + "'" : 'null'})" class="w-5 h-5 bg-white text-[#4A3F38] text-xs flex items-center justify-center border border-line">+</button>
                         </div>
                     </div>
-                    <button aria-label="${t('remove')}" onclick="modificaQuantita(${i.id}, -${i.quantita})" class="text-[#6E625A] hover:text-red-600 text-xs p-1"><i class="fa-solid fa-trash-can"></i></button>
+                    <button aria-label="${t('remove')}" onclick="modificaQuantita(${i.id}, -${i.quantita}, ${i.variante ? "'" + i.variante + "'" : 'null'})" class="text-[#6E625A] hover:text-red-600 text-xs p-1"><i class="fa-solid fa-trash-can"></i></button>
                 </div>
             `).join('');
         }
@@ -762,6 +788,27 @@
             const prev = document.getElementById('modal-prev-photo');
             const next = document.getElementById('modal-next-photo');
             let indiceFoto = 0;
+            let varianteSelezionata = p.varianti ? p.varianti[0].id : null;
+            const picker = document.getElementById('modal-variant-picker');
+            const options = document.getElementById('modal-variant-options');
+            if (p.varianti) {
+                picker.classList.remove('hidden');
+                options.innerHTML = p.varianti.map(v => '<button type="button" data-variant="' + v.id + '" aria-pressed="' + (v.id === varianteSelezionata) + '" class="border border-line p-1 text-center"><img src="' + v.foto + '" alt="' + v.nome + '" class="w-full aspect-square object-cover bg-panel"><span class="block text-[10px] mt-1 text-ink">' + v.nome + '</span></button>').join('');
+                options.querySelectorAll('[data-variant]').forEach(btn => btn.addEventListener('click', () => {
+                    varianteSelezionata = btn.dataset.variant;
+                    options.querySelectorAll('[data-variant]').forEach(b => {
+                        const active = b.dataset.variant === varianteSelezionata;
+                        b.classList.toggle('border-luxuryGold', active);
+                        b.classList.toggle('border-line', !active);
+                        b.setAttribute('aria-pressed', active);
+                    });
+                    mostra(p.varianti.findIndex(v => v.id === varianteSelezionata));
+                }));
+                options.querySelector('[data-variant]').classList.add('border-luxuryGold');
+            } else {
+                picker.classList.add('hidden');
+                options.innerHTML = '';
+            }
             const mostra = n => {
                 indiceFoto = Math.max(0, Math.min(n, foto.length - 1));
                 img.src = foto[indiceFoto];
@@ -789,7 +836,7 @@
             });
             const msgWa = encodeURIComponent(`Buongiorno, vorrei informazioni sul prodotto: ${p.nome} (€${p.prezzo.toFixed(2)})`);
             document.getElementById('modal-whatsapp-btn').href = `https://wa.me/393391290800?text=${msgWa}`;
-            document.getElementById('modal-add-to-cart-btn').onclick = () => { aggiungiAlCarrello(p.id); chiudiModalProdotto(); };
+            document.getElementById('modal-add-to-cart-btn').onclick = () => { aggiungiAlCarrello(p.id, 1, varianteSelezionata); chiudiModalProdotto(); };
             document.getElementById('product-detail-modal').classList.remove('opacity-0', 'pointer-events-none');
         }
 
@@ -814,7 +861,7 @@
                             <span class="block text-luxuryGold font-serif text-lg mt-2">€${p.prezzo.toFixed(2)}</span>
                         </span>
                     </button>
-                    <button type="button" onclick="aggiungiAlCarrello(${p.id})" class="mt-4 w-full bg-luxuryGold hover:bg-luxuryGoldHover text-white py-3 text-xs tracking-[0.15em] uppercase font-semibold transition flex items-center justify-center gap-2">
+                    <button type="button" onclick="${p.varianti ? 'apriModalProdotto(' + p.id + ')' : 'aggiungiAlCarrello(' + p.id + ')'}" class="mt-4 w-full bg-luxuryGold hover:bg-luxuryGoldHover text-white py-3 text-xs tracking-[0.15em] uppercase font-semibold transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>${t('addShort')}
                     </button>
                 </article>`;
@@ -884,7 +931,7 @@
             const subtotale = carrello.reduce((sum, item) => sum + item.prezzo * item.quantita, 0);
             const totale = subtotale;
             const righeProdotti = carrello.map(item =>
-                `- ${L(item, 'nome')} × ${item.quantita} — €${(item.prezzo * item.quantita).toFixed(2)}`
+                `- ${L(item, 'nome')}${item.varianteNome ? ' — ' + item.varianteNome : ''} × ${item.quantita} — €${(item.prezzo * item.quantita).toFixed(2)}`
             );
             const messaggio = [
                 'NUOVO ORDINE — ALESIA ESCAPE MAROCCO', '',
