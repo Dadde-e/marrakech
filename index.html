@@ -206,9 +206,17 @@
 
             <!-- LATO SINISTRO: IMMAGINE -->
             <div class="lg:w-1/2 h-[250px] min-h-[250px] shrink-0 lg:h-auto lg:min-h-[500px] bg-[#F4EEE7] p-4 sm:p-6 flex flex-col justify-between relative">
-                <div class="absolute top-4 left-4 text-xs tracking-[0.2em] bg-ink/10 text-ink px-2.5 py-1 font-semibold uppercase" id="modal-counter">1 / 1</div><div id="modal-thumbs" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
-                <div class="flex-grow flex items-center justify-center p-4">
-                    <img id="modal-product-img" src="" alt="" class="max-h-[210px] lg:max-h-[380px] max-w-full w-auto object-contain drop-shadow-md">
+                <div id="modal-counter" class="absolute top-4 left-4 text-xs tracking-[0.2em] bg-ink/10 text-ink px-2.5 py-1 font-semibold uppercase">1 / 1</div>
+                <div class="flex-grow min-h-0 flex items-center justify-between gap-2 sm:gap-4 px-1 sm:px-2">
+                    <button id="modal-prev-photo" type="button" aria-label="Foto precedente" class="hidden shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line bg-white/90 text-ink hover:bg-luxuryGold hover:text-white transition items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <div class="flex-1 min-w-0 h-full flex items-center justify-center">
+                        <img id="modal-product-img" src="" alt="" class="max-h-[190px] lg:max-h-[380px] max-w-full w-auto object-contain drop-shadow-md">
+                    </div>
+                    <button id="modal-next-photo" type="button" aria-label="Foto successiva" class="hidden shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line bg-white/90 text-ink hover:bg-luxuryGold hover:text-white transition items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
 
@@ -746,11 +754,24 @@
             if (!p) return;
             const foto = [p.foto, ...(p.altreFoto || [])];
             const img = document.getElementById('modal-product-img');
-            const mostra = n => { img.src = foto[n]; img.alt = L(p, 'nome'); document.getElementById('modal-counter').textContent = `${n + 1} / ${foto.length}`; };
+            const prev = document.getElementById('modal-prev-photo');
+            const next = document.getElementById('modal-next-photo');
+            let indiceFoto = 0;
+            const mostra = n => {
+                indiceFoto = Math.max(0, Math.min(n, foto.length - 1));
+                img.src = foto[indiceFoto];
+                img.alt = L(p, 'nome');
+                document.getElementById('modal-counter').textContent = `${indiceFoto + 1} / ${foto.length}`;
+                prev.classList.toggle('hidden', foto.length < 2);
+                next.classList.toggle('hidden', foto.length < 2);
+                prev.disabled = indiceFoto === 0;
+                next.disabled = indiceFoto === foto.length - 1;
+                prev.classList.toggle('opacity-30', prev.disabled);
+                next.classList.toggle('opacity-30', next.disabled);
+            };
+            prev.onclick = () => mostra(indiceFoto - 1);
+            next.onclick = () => mostra(indiceFoto + 1);
             mostra(0);
-            const th = document.getElementById('modal-thumbs');
-            th.innerHTML = foto.length > 1 ? foto.map((f, n) => `<button type="button" data-n="${n}" aria-label="${n + 1}" class="w-12 h-12 border border-ink/30 bg-white/60 p-0.5"><img src="${f}" alt="" class="w-full h-full object-cover"></button>`).join('') : '';
-            th.onclick = e => { const b = e.target.closest('button'); if (b) mostra(+b.dataset.n); };
             document.getElementById('modal-product-title').textContent = L(p, 'nome');
             document.getElementById('modal-product-category').textContent = L(p, 'categoria') || "COLLEZIONE ARTIGIANALE";
             document.getElementById('modal-product-price').textContent = `€${p.prezzo.toFixed(2)}`;
