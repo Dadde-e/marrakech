@@ -689,6 +689,18 @@
                 dimensioni: "117 × 117 cm",
                 altreFoto: [],
                 descrizione: "Elemento decorativo da parete composto da una cornice nera con quadrati realizzati in tappeto, ideale per aggiungere carattere e un tocco artigianale agli ambienti. Dimensioni: 117 × 117 cm. Prezzo: 600 €, spedizione esclusa. Prodotto non disponibile in pronta consegna: viene realizzato su ordinazione. Sono necessari circa 20 giorni per la preparazione, a cui si aggiungono i tempi di spedizione."
+            },
+            {
+                id: 9,
+                nome: "Set di quattro cuscini imbottiti",
+                categoria: "TESSILI",
+                prezzo: 300.00,
+                foto: "./assets/prodotti/Set 4 cuscini imbottiti/Foto.1.jpeg",
+                stock: 2,
+                materiale: "Tessuto e imbottitura",
+                dimensioni: "49 × 49 cm ciascuno",
+                altreFoto: [],
+                descrizione: "Un set composto da quattro cuscini imbottiti, pensati per aggiungere comfort e un tocco decorativo al divano, al letto o a una seduta. Ogni cuscino misura 49 × 49 cm e presenta uno stile ispirato ai tessili marocchini, perfetto per creare un ambiente accogliente e curato. Il prezzo si riferisce all’intero set di quattro cuscini. Spedizione esclusa."
             }
         ];
 
@@ -701,7 +713,8 @@
             5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." },
             6: { nome: "Rug with Matte Black Wooden Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A decorative rug enhanced by a matte black wooden frame, highlighting the contrast between the textile texture and the clean frame finish. Measuring 81 × 133 cm, it makes a distinctive statement piece for any wall. Shipping not included." },
             7: { nome: "Cushion Cover", categoria: "TEXTILES", materiale: "Fabric", descrizione: "Decorative cushion cover measuring 49 × 49 cm, available in four designs. The listed price is for one cushion cover only, not a pair. Choose your preferred design before adding it to the cart. Shipping not included." },
-            8: { nome: "Black Frame with Carpet Squares", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "Decorative wall piece featuring a black frame with carpet squares, ideal for adding character and an artisanal touch to your interior. Size: 117 × 117 cm. Price: €600, shipping not included. This item is not available for immediate delivery and is made to order. Please allow approximately 20 days for preparation, plus shipping time." }
+            8: { nome: "Black Frame with Carpet Squares", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "Decorative wall piece featuring a black frame with carpet squares, ideal for adding character and an artisanal touch to your interior. Size: 117 × 117 cm. Price: €600, shipping not included. This item is not available for immediate delivery and is made to order. Please allow approximately 20 days for preparation, plus shipping time." },
+            9: { nome: "Set of Four Filled Cushions", categoria: "TEXTILES", materiale: "Fabric and filling", descrizione: "A set of four filled cushions designed to add comfort and a decorative touch to your sofa, bed or seating area. Each cushion measures 49 × 49 cm and features a style inspired by Moroccan textiles, perfect for creating a warm and inviting space. The price is for the complete set of four cushions. Shipping not included." }
         };
         const L = (p, c) => (linguaCorrente === 'en' && prodottiEN[p.id] && prodottiEN[p.id][c]) || p[c];
         const t = k => (i18n[linguaCorrente] && i18n[linguaCorrente][k]) || i18n.it[k] || k;
