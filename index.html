@@ -677,6 +677,18 @@
                     { id: "modello-4", nome: "Modello 4", foto: "./assets/prodotti/Federe/Foto.4.jpeg" }
                 ],
                 descrizione: "Federa decorativa di 49 × 49 cm, disponibile in quattro modelli. Il prezzo indicato è riferito a una singola federa, non a una coppia. Scegli il modello che preferisci prima di aggiungerla al carrello. Spedizione esclusa."
+            },
+            {
+                id: 8,
+                nome: "Cornice nera con quadrati in tappeto",
+                categoria: "ARTE E DECORAZIONE",
+                prezzo: 600.00,
+                foto: "./assets/prodotti/Cornice nera con quadrati in tappeto/Foto.1.jpeg",
+                stock: 99,
+                materiale: "Legno e tappeto",
+                dimensioni: "117 × 117 cm",
+                altreFoto: [],
+                descrizione: "Elemento decorativo da parete composto da una cornice nera con quadrati realizzati in tappeto, ideale per aggiungere carattere e un tocco artigianale agli ambienti. Dimensioni: 117 × 117 cm. Prezzo: 600 €, spedizione esclusa. Prodotto non disponibile in pronta consegna: viene realizzato su ordinazione. Sono necessari circa 20 giorni per la preparazione, a cui si aggiungono i tempi di spedizione."
             }
         ];
 
@@ -688,7 +700,8 @@
         ,
             5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." },
             6: { nome: "Rug with Matte Black Wooden Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A decorative rug enhanced by a matte black wooden frame, highlighting the contrast between the textile texture and the clean frame finish. Measuring 81 × 133 cm, it makes a distinctive statement piece for any wall. Shipping not included." },
-            7: { nome: "Cushion Cover", categoria: "TEXTILES", materiale: "Fabric", descrizione: "Decorative cushion cover measuring 49 × 49 cm, available in four designs. The listed price is for one cushion cover only, not a pair. Choose your preferred design before adding it to the cart. Shipping not included." }
+            7: { nome: "Cushion Cover", categoria: "TEXTILES", materiale: "Fabric", descrizione: "Decorative cushion cover measuring 49 × 49 cm, available in four designs. The listed price is for one cushion cover only, not a pair. Choose your preferred design before adding it to the cart. Shipping not included." },
+            8: { nome: "Black Frame with Carpet Squares", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "Decorative wall piece featuring a black frame with carpet squares, ideal for adding character and an artisanal touch to your interior. Size: 117 × 117 cm. Price: €600, shipping not included. This item is not available for immediate delivery and is made to order. Please allow approximately 20 days for preparation, plus shipping time." }
         };
         const L = (p, c) => (linguaCorrente === 'en' && prodottiEN[p.id] && prodottiEN[p.id][c]) || p[c];
         const t = k => (i18n[linguaCorrente] && i18n[linguaCorrente][k]) || i18n.it[k] || k;
