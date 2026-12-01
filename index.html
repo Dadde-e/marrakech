@@ -644,6 +644,18 @@
                 dimensioni: "55 × 112 cm",
                 altreFoto: ["./assets/prodotti/Tappeto color panna e nero/Foto.2.jpeg"],
                 descrizione: "Un tappeto decorativo nei toni panna e nero, dalle dimensioni di 55 × 112 cm. L’abbinamento dei colori crea un contrasto elegante e versatile, perfetto per aggiungere carattere e un tocco ispirato all’artigianato marocchino a diversi ambienti della casa. Spedizione esclusa."
+            },
+            {
+                id: 6,
+                nome: "Tappeto con cornice in legno nero opaco",
+                categoria: "ARTE E DECORAZIONE",
+                prezzo: 450.00,
+                foto: "./assets/prodotti/cornice in legno  nero opaco/Foto.1.jpeg",
+                stock: 2,
+                materiale: "Legno e carpet",
+                dimensioni: "81 × 133 cm",
+                altreFoto: [],
+                descrizione: "Un tappeto decorativo impreziosito da una cornice in legno nero opaco, che valorizza il contrasto tra la texture del tessuto e la finitura essenziale della cornice. Con le sue dimensioni di 81 × 133 cm, è un elemento d’arredo dal carattere deciso, ideale per dare personalità a una parete. Spedizione esclusa."
             }
         ,
         ];
@@ -654,7 +666,8 @@
             3: { nome: "Rug", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A decorative rug measuring 55 × 112 cm, ideal for adding colour and personality to different spaces in the home. Its artisanal character evokes the charm of Moroccan textiles, making it a warm and distinctive finishing touch. Shipping not included." },
             4: { nome: "Cream and Black Rug", categoria: "RUGS & TEXTILES", materiale: "Carpet", descrizione: "A decorative rug in cream and black, measuring 55 × 112 cm. Its elegant colour contrast adds character and a touch of Moroccan-inspired style to different spaces. Shipping not included." }
         ,
-            5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." }
+            5: { nome: "Pair of Burgundy Wooden Frame Artworks", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A coordinated pair of decorative artworks featuring wooden frames and carpet inserts in warm cream and burgundy tones. Together, they create a harmonious look and add character to any wall. Shipping not included." },
+            6: { nome: "Rug with Matte Black Wooden Frame", categoria: "ART & DECOR", materiale: "Wood and carpet", descrizione: "A decorative rug enhanced by a matte black wooden frame, highlighting the contrast between the textile texture and the clean frame finish. Measuring 81 × 133 cm, it makes a distinctive statement piece for any wall. Shipping not included." }
         };
         const L = (p, c) => (linguaCorrente === 'en' && prodottiEN[p.id] && prodottiEN[p.id][c]) || p[c];
         const t = k => (i18n[linguaCorrente] && i18n[linguaCorrente][k]) || i18n.it[k] || k;
