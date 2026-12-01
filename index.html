@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALESIA ESCAPE MAROCCO — Artigianato Autentico Marocchino</title>
     <meta name="description" content="Candelieri, vasi e oggetti d'arredo in tadelakt e ceramica, fatti a mano dagli artigiani della Medina di Marrakech.">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#2A1E19">
     <meta property="og:type" content="website">
     <meta property="og:title" content="ALESIA ESCAPE MAROCCO — Artigianato Autentico Marocchino">
     <meta property="og:description" content="Candelieri, vasi e oggetti d'arredo in tadelakt e ceramica, fatti a mano dagli artigiani della Medina di Marrakech.">
@@ -37,13 +37,13 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Cinzel & Cormorant Garamond / Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { luxuryDark: '#2E2420', luxuryPanel: '#F8F3EE', luxuryGold: '#A95938', luxuryGoldHover: '#8E4930', ink: '#2E2420', panel: '#F8F3EE', line: '#E8DDD2' },
+                    colors: { luxuryDark: '#2E2420', luxuryPanel: '#F8F3EE', luxuryGold: '#A95938', luxuryGoldHover: '#8E4930', teal: '#1F6F78', saffron: '#C9962B', sand: '#FBF6EE', ink: '#2E2420', panel: '#F8F3EE', line: '#E8DDD2' },
                     fontFamily: { serif: ['Cormorant Garamond', 'serif'], bodySerif: ['Cormorant Garamond', 'serif'], sans: ['Jost', 'sans-serif'] }
                 }
             }
@@ -92,12 +92,133 @@
         #site-header .nav-link:hover { opacity: .7; }
         .card-shadow:hover { box-shadow: 0 18px 40px -24px rgba(46,36,32,.4); }
         h1 em { font-style: italic; font-weight: 300; }
+
+        :root{--zl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23A95938' stroke-width='1' opacity='.10'%3E%3Crect x='12' y='12' width='36' height='36'/%3E%3Crect x='12' y='12' width='36' height='36' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");--zg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23E8B94F' stroke-width='1' opacity='.16'%3E%3Crect x='12' y='12' width='36' height='36'/%3E%3Crect x='12' y='12' width='36' height='36' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E")}
+        body{background-color:#FBF6EE;background-image:var(--zl)}
+        h1,h2,h3{letter-spacing:.01em}
+        h1 em{font-family:'Playfair Display',serif;font-weight:400;color:#F0C987}
+        #site-header.solid{background:rgba(251,246,238,.93);border-bottom:1px solid rgba(201,150,43,.45)}
+        .topbar{background:linear-gradient(90deg,#2A1E19,#6B2A1E 50%,#2A1E19);color:#F0D9B0}
+        .hero{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 85% 15%,#C8693F 0%,#7A3320 45%,#241813 100%)}
+        .hero::before{content:"";position:absolute;inset:0;background-image:var(--zg);animation:drift 70s linear infinite}
+        .hero::after{content:"";position:absolute;left:50%;bottom:-30%;width:90vw;height:60vw;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(240,180,90,.28),transparent);animation:glow 8s ease-in-out infinite alternate}
+        .hero>*{position:relative;z-index:1}
+        @keyframes drift{to{background-position:120px 120px}}
+        @keyframes glow{from{opacity:.5}to{opacity:1}}
+        .arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 6px 6px;overflow:hidden;border:2px solid #C9962B;box-shadow:0 0 0 10px rgba(201,150,43,.16),0 45px 90px -30px rgba(0,0,0,.7)}
+        .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide 14s infinite}
+        .arch img+img{animation-delay:7s}
+        @keyframes slide{0%{opacity:0;transform:scale(1)}8%{opacity:1}50%{opacity:1}58%{opacity:0;transform:scale(1.13)}100%{opacity:0;transform:scale(1.13)}}
+        .seal{position:absolute;left:-14px;bottom:10%;width:112px;height:112px;border-radius:50%;background:#2A1E19;border:1px solid #C9962B;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+        .seal svg{width:100%;height:100%;animation:spin 22s linear infinite}
+        .seal i{position:absolute;color:#C9962B;font-size:1.4rem}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .rise{opacity:0;animation:rise .9s cubic-bezier(.16,1,.3,1) forwards}
+        @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+        .marquee{background:#A95938;color:#FBE9CF;overflow:hidden;white-space:nowrap;border-block:1px solid #C9962B;padding:.8rem 0}
+        .marquee-track{display:inline-flex;gap:2.5rem;animation:marq 32s linear infinite;font-size:.78rem;letter-spacing:.35em}
+        .marquee-track span{display:inline-flex;gap:2.5rem}
+        @keyframes marq{to{transform:translateX(-50%)}}
+        .trust{background:linear-gradient(135deg,#17565E,#1F6F78);color:#F6ECDD}
+        .trust p{color:#F6ECDD!important}.trust i{color:#E8B94F!important}
+        .orn{display:flex;align-items:center;justify-content:center;gap:1rem;color:#C9962B;margin-top:1rem}
+        .orn::before,.orn::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,#C9962B)}
+        .orn::after{transform:scaleX(-1)}
+        .pcard{background:#FFFBF4;border:1px solid #E6D6BF;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s,border-color .3s}
+        .pcard:hover{transform:translateY(-8px);border-color:#C9962B;box-shadow:0 30px 50px -28px rgba(122,51,32,.55)}
+        .pimg{display:flex;align-items:center;justify-content:center;height:18rem;padding:1.4rem;border-radius:999px 999px 4px 4px;overflow:hidden;background:linear-gradient(180deg,#F3E2CB,#EBD6BA);border:1px solid #E1CBA8}
+        .pimg img{width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+        .pcard:hover .pimg img{transform:scale(1.09) rotate(-1deg)}
+        .arch-frame{height:34rem;max-width:100%;border-radius:999px 999px 6px 6px;overflow:hidden;border:2px solid #C9962B;box-shadow:0 0 0 10px rgba(201,150,43,.15),0 40px 70px -30px rgba(122,51,32,.6)}
+        .arch-frame img{width:100%;height:100%;object-fit:cover;animation:heroZoom 26s ease-in-out infinite alternate}
+        button.bg-luxuryGold,a.bg-luxuryGold{position:relative;overflow:hidden;background-image:linear-gradient(135deg,#BD6540,#A95938 55%,#8E4930)}
+        button.bg-luxuryGold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+        button.bg-luxuryGold:hover::after{transform:translateX(120%)}
+        .cta-hero{border:1px solid #E8B94F;color:#FBE9CF;background:rgba(42,30,25,.35);backdrop-filter:blur(4px);transition:all .35s}
+        .cta-hero:hover{background:#E8B94F;color:#2A1E19}
+        .site-footer{position:relative;background:#F3E7D6;border-top:0}
+        .site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#A95938 0 40px,#C9962B 40px 80px,#1F6F78 80px 120px)}
+        .wa-float{position:fixed;right:1.2rem;bottom:1.2rem;z-index:45;width:3.4rem;height:3.4rem;border-radius:50%;background:#1F8F55;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 10px 25px rgba(0,0,0,.35);animation:pulse 2.6s infinite}
+        @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,143,85,.5),0 10px 25px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 18px rgba(31,143,85,0),0 10px 25px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(31,143,85,0),0 10px 25px rgba(0,0,0,.35)}}
+        .js .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+        .js .reveal.in{opacity:1;transform:none}
+        @media (max-width:1023px){.arch{max-width:340px;margin:0 auto}.seal{left:0}}
+        @media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.arch img,.seal svg,.marquee-track,.wa-float,.arch-frame img,.rise{animation:none!important}.arch img:first-child{opacity:1}.rise{opacity:1}.js .reveal{opacity:1;transform:none;transition:none}}
+
+        /* v3 */
+        .hero::before,.hero::after{display:none}
+        .hslide,.hshade{position:absolute;inset:0;z-index:0}
+        .hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide 14s infinite}
+        .hslide img+img{animation-delay:7s}
+        .hshade{background:linear-gradient(90deg,rgba(31,22,18,.78),rgba(31,22,18,.35) 55%,rgba(31,22,18,.12)),linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%)}
+        .trust{background:linear-gradient(135deg,#3A1F17,#6B2A1E)}
+        .site-footer::before{display:none}
+        .pcard{padding:1.25rem;transition:transform 1.1s cubic-bezier(.16,1,.3,1),box-shadow 1.1s,border-color .6s}
+        .pcard:hover{transform:translateY(-12px);box-shadow:0 44px 70px -34px rgba(122,51,32,.6)}
+        .pimg{position:relative;height:26rem;padding:1.2rem;background:radial-gradient(circle at 50% 35%,#FBEBD3,#EBD6BA 75%)}
+        .pimg img{animation:breathe 9s ease-in-out infinite alternate;transition:transform 1.6s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 22px 22px rgba(70,35,20,.3))}
+        .pcard:hover .pimg img{animation-play-state:paused;transform:scale(1.14) rotate(-1.5deg)}
+        @keyframes breathe{from{transform:scale(1) translateY(0)}to{transform:scale(1.05) translateY(-6px)}}
+        .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-130%);transition:transform 1.6s cubic-bezier(.16,1,.3,1);pointer-events:none}
+        .pcard:hover .pimg::after{transform:translateX(130%)}
+        .pview{position:absolute;left:50%;bottom:1rem;transform:translate(-50%,16px);opacity:0;font-style:normal;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#FBE9CF;background:rgba(42,30,25,.78);padding:.5rem 1.1rem;transition:all 1s cubic-bezier(.16,1,.3,1);white-space:nowrap}
+        .pcard:hover .pview{opacity:1;transform:translate(-50%,0)}
+        @media (max-width:640px){.pimg{height:22rem}}
+        @media (prefers-reduced-motion:reduce){.hslide img,.pimg img{animation:none!important}.hslide img:first-child{opacity:1}}
+
+        /* v4 vetrina */
+        .vetrina-sec{background:#2A1E19;box-shadow:0 0 0 100vmax #2A1E19;clip-path:inset(0 -100vmax)}
+        .vetrina-sec .text-ink{color:#FBE9CF}
+        .vetrina-sec .text-luxuryGold{color:#E8B94F}
+        .vcols{columns:1;column-gap:2.75rem}
+        @media (min-width:900px){.vcols{columns:2}}
+        .vcols>.pcard{display:inline-block;width:100%;break-inside:avoid;margin-bottom:2.75rem}
+        .vetrina-sec .pcard{padding:0;background:#FBF3E4;border:1px solid #C9962B;box-shadow:0 34px 60px -30px rgba(0,0,0,.8)}
+        .vetrina-sec .pcard .text-ink{color:#2A1E19}
+        .vetrina-sec .pcard .text-luxuryGold{color:#A95938}
+        .vetrina-sec .pcard:hover{transform:translateY(-10px);box-shadow:0 44px 80px -30px rgba(232,185,79,.35)}
+        .pimg{display:block;height:auto;padding:0;border-radius:0;border:0;background:#F3E7D6}
+        .pimg img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;animation:none;filter:none;transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+        .pcard:hover .pimg img{transform:scale(1.05)}
+        .pimg::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,150,43,.75);z-index:2;pointer-events:none;transition:inset 1.2s cubic-bezier(.16,1,.3,1)}
+        .pcard:hover .pimg::before{inset:20px}
+        .pimg::after{z-index:3}
+        .pview{z-index:4}
+
+        /* v5 sfondo panna */
+        .vetrina-sec{background:#F6EEE0;box-shadow:0 0 0 100vmax #F6EEE0}
+        .vetrina-sec .text-ink{color:#2E2420}
+        .vetrina-sec .text-luxuryGold{color:#A95938}
+        .vetrina-sec .pcard{background:#FFFDF8;border:1px solid #E6D8C2;box-shadow:0 22px 40px -28px rgba(110,70,40,.35)}
+        .vetrina-sec .pcard:hover{border-color:#C9962B;box-shadow:0 36px 60px -32px rgba(122,51,32,.45)}
+        .pimg::before{border-color:rgba(201,150,43,.55)}
+
+        /* v6 viaggi */
+        .vhero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;background:#2A1E19}
+        .vhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:heroZoom 26s ease-in-out infinite alternate}
+        .vshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,22,18,.55),rgba(31,22,18,.35) 50%,rgba(31,22,18,.7))}
+        .tphoto{position:relative;overflow:hidden;background:#F3E7D6;border:1px solid #E6D8C2;box-shadow:0 30px 55px -32px rgba(110,70,40,.5)}
+        .tphoto img{display:block;width:100%;height:auto;transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+        .tappa:hover .tphoto img{transform:scale(1.05)}
+        .tphoto::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.7);z-index:2;pointer-events:none}
+        .tnum{position:absolute;top:1.1rem;left:1.4rem;z-index:3;font-family:'Cormorant Garamond',serif;font-size:3.6rem;line-height:1;color:#FBE9CF;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+        .tempty{min-height:22rem;display:flex;align-items:center;justify-content:center;background-color:#F0E0C8;background-image:var(--zl)}
+        .tempty .tnum{position:static;color:#A95938;text-shadow:none;font-size:7rem;opacity:.9}
+        .tempty i{position:absolute;bottom:2rem;color:#C9962B}
+        .tlist{display:grid;gap:.7rem;padding-top:.4rem}
+        .tlist li{display:flex;gap:.8rem;font-size:.9rem;font-weight:300;color:#4A3F38;line-height:1.55}
+        .tlist i{color:#A95938;margin-top:.3rem;width:1.1rem;text-align:center}
+        .tlist b{font-weight:500;color:#2E2420}
+        .tchip{border:1px solid #C9962B;background:#FFFDF8;padding:.7rem 1.1rem;display:flex;flex-direction:column}
+        .tchip strong{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:#A95938;line-height:1.1}
+        .tchip span{font-size:.7rem;color:#6E625A}
+        @media (prefers-reduced-motion:reduce){.vhero img{animation:none}}
     </style>
 </head>
 <body class="flex flex-col min-h-screen relative selection:bg-luxuryGold selection:text-white">
 
     <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-[#2A1E19] text-[#E9DCCF] text-xs tracking-[0.25em] uppercase py-2 text-center border-b border-line font-medium z-50 relative">
+    <div class="topbar text-xs tracking-[0.25em] uppercase py-2 text-center border-b border-line font-medium z-50 relative">
         <span data-i18n="topBar">100% ARTIGANATO MAROCCHINO SELEZIONATO A MANO NELLA MEDINA — EDIZIONI LIMITATE</span>
     </div>
 
@@ -109,6 +230,7 @@
                 <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-[0.22em] uppercase">
                     <a href="#prodotti" data-i18n="navCol" class="nav-link">COLLEZIONE</a>
                     <a href="#chisiamo" data-i18n="navVisit" class="nav-link">CHI SIAMO</a>
+                    <a href="#viaggi" data-i18n="navTravel" class="nav-link">VIAGGI</a>
                 </nav>
             </div>
             <a href="#home" class="flex flex-col items-center">
@@ -145,6 +267,7 @@
                 <a href="#home" data-i18n="navHome" class="drawer-nav-item block text-ink hover:text-luxuryGold transition">HOME</a>
                 <a href="#prodotti" data-i18n="navCol" class="drawer-nav-item block text-ink hover:text-luxuryGold transition">COLLEZIONE</a>
                 <a href="#chisiamo" data-i18n="navVisit" class="drawer-nav-item block text-ink hover:text-luxuryGold transition">CHI SIAMO</a>
+                <a href="#viaggi" data-i18n="navTravel" class="drawer-nav-item block text-ink hover:text-luxuryGold transition">VIAGGI</a>
                 <a href="#contatti" data-i18n="navContact" class="drawer-nav-item block text-ink hover:text-luxuryGold transition">CONTATTI</a>
             </nav>
         </div>
@@ -205,14 +328,14 @@
             </button>
 
             <!-- LATO SINISTRO: IMMAGINE -->
-            <div class="lg:w-1/2 h-[250px] min-h-[250px] shrink-0 lg:h-auto lg:min-h-[500px] bg-[#F4EEE7] p-4 sm:p-6 flex flex-col justify-between relative">
+            <div class="lg:w-1/2 h-[340px] min-h-[340px] shrink-0 lg:h-auto lg:min-h-[660px] bg-[#F4EEE7] p-4 sm:p-6 flex flex-col justify-between relative">
                 <div id="modal-counter" class="absolute top-4 left-4 text-xs tracking-[0.2em] bg-ink/10 text-ink px-2.5 py-1 font-semibold uppercase">1 / 1</div>
                 <div class="flex-grow min-h-0 flex items-center justify-between gap-2 sm:gap-4 px-1 sm:px-2">
                     <button id="modal-prev-photo" type="button" aria-label="Foto precedente" class="hidden flex shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line bg-white/90 text-ink hover:bg-luxuryGold hover:text-white transition items-center justify-center shadow-sm">
                         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
                     <div class="flex-1 min-w-0 h-full flex items-center justify-center">
-                        <img id="modal-product-img" src="" alt="" class="max-h-[190px] lg:max-h-[380px] max-w-full w-auto object-contain drop-shadow-md">
+                        <img id="modal-product-img" src="" alt="" class="max-h-[270px] lg:max-h-[600px] max-w-full w-auto object-contain drop-shadow-md">
                     </div>
                     <button id="modal-next-photo" type="button" aria-label="Foto successiva" class="hidden flex shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line bg-white/90 text-ink hover:bg-luxuryGold hover:text-white transition items-center justify-center shadow-sm">
                         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
@@ -288,34 +411,35 @@
         <!-- 1. HOME PAGE VIEW -->
         <section id="view-home" class="page-view active">
             <!-- HERO -->
-            <div class="relative min-h-[92vh] -mt-24 pt-24 flex items-center overflow-hidden px-6">
-                <img src="./assets/sito/img_homme.jpeg" alt="" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover hero-zoom-bg -z-10">
-                <div class="absolute inset-0 bg-gradient-to-r from-[#1F1612]/75 via-[#1F1612]/35 to-[#1F1612]/10 -z-10"></div>
-                <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent -z-10"></div>
-                <div class="max-w-7xl mx-auto w-full">
+            <div class="hero min-h-[100vh] -mt-24 pt-24 flex items-center px-6">
+                <div class="hslide" aria-hidden="true">
+                    <img src="./assets/sito/img_homme.jpeg" alt="" fetchpriority="high" decoding="async">
+                    <img src="./assets/sito/img_home.png" alt="" decoding="async">
+                </div>
+                <div class="hshade"></div>
+                <div class="max-w-7xl mx-auto w-full py-20">
                     <div class="max-w-3xl space-y-7 text-white">
-                        <div class="flex items-center gap-4"><span class="block w-10 h-px bg-[#F0D9C8]"></span><span data-i18n="heroTag" class="text-xs tracking-[0.3em] uppercase text-[#F0D9C8]">LUSSO SILENZIOSO — MARRAKECH</span></div>
-                        <h1 data-i18n="heroTitle" class="font-cormorant font-light text-5xl sm:text-7xl lg:text-8xl leading-[1.02]">Artigianato Autentico <br><em>& Ceramiche di Marrakech</em></h1>
-                        <p data-i18n="heroDesc" class="text-sm sm:text-base text-white/85 max-w-xl font-light leading-relaxed">Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.</p>
-                        <div class="pt-4"><a href="#prodotti" data-i18n="shopBtn" class="inline-block border border-white text-white hover:bg-white hover:text-ink text-xs tracking-[0.3em] uppercase px-10 py-4 transition">ESPLORA LA COLLEZIONE</a></div>
+                        <div class="rise flex items-center gap-4"><span class="block w-10 h-px bg-[#E8B94F]"></span><span data-i18n="heroTag" class="text-xs tracking-[0.3em] uppercase text-[#F0D9B0]">LUSSO SILENZIOSO — MARRAKECH</span></div>
+                        <h1 data-i18n="heroTitle" class="rise font-cormorant font-medium text-5xl sm:text-7xl lg:text-8xl leading-[1.02]" style="animation-delay:.15s">Artigianato Autentico <br><em>& Ceramiche di Marrakech</em></h1>
+                        <p data-i18n="heroDesc" class="rise text-sm sm:text-base text-white/90 max-w-xl font-light leading-relaxed" style="animation-delay:.3s">Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.</p>
+                        <div class="rise pt-4" style="animation-delay:.45s"><a href="#prodotti" data-i18n="shopBtn" class="cta-hero inline-block text-xs tracking-[0.3em] uppercase px-10 py-4">ESPLORA LA COLLEZIONE</a></div>
                     </div>
                 </div>
             </div>
+            <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ SOUK</span><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ SOUK</span></div></div>
 
-            <ul class="border-y border-line bg-panel max-w-none px-6 py-8 grid gap-6 sm:grid-cols-2 text-center">
-                <li class="space-y-2"><i class="fa-solid fa-hand-holding-heart text-luxuryGold text-xl" aria-hidden="true"></i><p data-i18n="trust1" class="text-sm text-[#4A3F38] font-light">Scelto di persona nei souk della Medina</p></li>
-                <li class="space-y-2"><i class="fa-solid fa-comments text-luxuryGold text-xl" aria-hidden="true"></i><p data-i18n="trust3" class="text-sm text-[#4A3F38] font-light">Assistenza diretta su WhatsApp</p></li>
+            <ul class="trust max-w-none px-6 py-8 grid gap-6 sm:grid-cols-2 text-center">
+                <li class="space-y-2"><i class="fa-solid fa-hand-holding-heart text-xl" aria-hidden="true"></i><p data-i18n="trust1" class="text-sm text-[#4A3F38] font-light">Scelto di persona nei souk della Medina</p></li>
+                <li class="space-y-2"><i class="fa-solid fa-comments text-xl" aria-hidden="true"></i><p data-i18n="trust3" class="text-sm text-[#4A3F38] font-light">Assistenza diretta su WhatsApp</p></li>
             </ul>
 
             <!-- PRODOTTI IN EVIDENZA -->
-            <div class="max-w-7xl mx-auto px-6 py-20">
-                <div class="flex justify-between items-end mb-12 border-b border-line pb-6">
-                    <div>
+            <div class="max-w-7xl mx-auto px-6 py-24 vetrina-sec">
+                <div class="reveal text-center mb-14"><div>
                         <span data-i18n="featuredTag" class="text-xs tracking-[0.3em] uppercase text-luxuryGold">SELEZIONE ESCLUSIVA</span>
-                        <h2 data-i18n="featuredTitle" class="font-cormorant text-3xl font-light text-ink mt-1">Prodotti in Evidenza</h2>
-                    </div>
-                </div>
-                <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+                        <h2 data-i18n="featuredTitle" class="font-cormorant text-4xl sm:text-5xl font-medium text-ink mt-2">Prodotti in Evidenza</h2>
+                    </div><div class="orn"><i class="fa-solid fa-diamond text-[9px]"></i></div></div>
+                <div id="home-featured-grid" class="vcols"></div>
 </div>
         </section>
 
@@ -327,20 +451,20 @@
         </section>
 
         <!-- 2. CATALOGO COMPLETO -->
-        <section id="view-prodotti" class="page-view max-w-7xl mx-auto px-6 py-16">
+        <section id="view-prodotti" class="page-view max-w-7xl mx-auto px-6 py-20 vetrina-sec">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span data-i18n="catalogTag" class="text-xs tracking-[0.3em] uppercase text-luxuryGold">COLLEZIONE FATTA A MANO</span>
-                <h1 data-i18n="catalogTitle" class="font-cormorant text-4xl font-light text-ink mt-2">Tutti i Prodotti</h1>
-                <div class="w-12 h-0.5 bg-luxuryGold mx-auto mt-4"></div>
+                <h1 data-i18n="catalogTitle" class="font-cormorant text-5xl font-medium text-ink mt-2">Tutti i Prodotti</h1>
+                <div class="orn"><i class="fa-solid fa-diamond text-[9px]"></i></div>
             </div>
-            <div id="full-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+            <div id="full-catalog-grid" class="vcols"></div>
         </section>
 
         <!-- 3. CHI SIAMO -->
-        <section id="view-chisiamo" class="page-view max-w-7xl mx-auto px-6 py-20">
+        <section id="view-chisiamo" class="page-view max-w-7xl mx-auto px-6 py-20"><!--cs-->
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div class="relative">
-                    <img src="./assets/sito/img_home.png" alt="Medina e paesaggi del Marocco" onerror="mostraFallbackImmagine(this)" class="rounded-2xl border border-line shadow-2xl w-full h-96 object-cover">
+                    <div class="arch-frame"><img src="./assets/sito/img_home.png" alt="Medina e paesaggi del Marocco" loading="lazy" onerror="mostraFallbackImmagine(this)"></div>
                     <div class="absolute -bottom-6 -right-2 sm:right-6 bg-panel border border-luxuryGold/40 p-5 rounded-xl shadow-lg max-w-xs">
                         <div class="flex items-center gap-3 text-luxuryGold font-bold text-xs tracking-wider uppercase">
                             <i class="fa-brands fa-instagram text-xl"></i>
@@ -350,9 +474,9 @@
                     </div>
                 </div>
 
-                <div class="space-y-6">
+                <div class="space-y-6 reveal">
                     <span data-i18n="visitTag" class="text-xs tracking-[0.3em] uppercase text-luxuryGold">LA MIA STORIA</span>
-                    <h1 data-i18n="visitTitle" class="font-cormorant text-4xl font-light text-ink">Marrakech, una passione da condividere</h1>
+                    <h1 data-i18n="visitTitle" class="font-cormorant text-5xl font-medium text-ink">Marrakech, una passione da condividere</h1>
                     <p data-i18n="visitDesc" class="text-xs sm:text-sm text-[#4A3F38] font-light leading-relaxed">
                         Mi chiamo Angelica e sono un’interior designer. La mia passione per Marrakech nasce dal fascino dei suoi riad, dai colori della Medina e dalla bellezza dell’artigianato locale. Un mondo di materiali, forme e dettagli che ispira il mio lavoro e che desidero far conoscere attraverso Alesia Escape Marocco.
                     </p>
@@ -384,7 +508,7 @@
             </p>
 
             <div class="grid sm:grid-cols-2 gap-6 pt-6 text-left">
-                <div class="p-6 bg-panel border border-line flex items-start gap-4">
+                <div class="reveal pcard p-6 flex items-start gap-4">
                     <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0 border border-emerald-200">
                         <i class="fa-brands fa-whatsapp"></i>
                     </div>
@@ -395,7 +519,7 @@
                     </div>
                 </div>
 
-                <div class="p-6 bg-panel border border-line flex items-start gap-4">
+                <div class="reveal pcard p-6 flex items-start gap-4">
                     <div class="w-10 h-10 rounded-full bg-orange-50 text-luxuryGold flex items-center justify-center text-lg shrink-0 border border-luxuryGold/30">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
@@ -407,12 +531,41 @@
                 </div>
             </div>
         </section>
+
+        <!-- 5. VIAGGI -->
+        <section id="view-viaggi" class="page-view">
+            <div class="vhero">
+                <img src="./assets/viaggi/hero.jpg" alt="" fetchpriority="high" decoding="async">
+                <div class="vshade"></div>
+                <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white space-y-5">
+                    <span class="text-xs tracking-[0.35em] uppercase text-[#F0D9B0]">ALESIA ESCAPE MAROCCO</span>
+                    <h1 class="font-cormorant font-medium text-5xl sm:text-7xl leading-[1.05]">Itinerario di viaggio <br><em>a Marrakech</em></h1>
+                    <p class="text-sm sm:text-base text-white/90 font-light max-w-xl mx-auto leading-relaxed">Tra caffè storici, boutique di design, giardini segreti e serate nella Medina.</p>
+                    <button type="button" onclick="document.getElementById('tappe-viaggio-box').scrollIntoView({behavior:'smooth'})" class="cta-hero inline-block text-xs tracking-[0.3em] uppercase px-10 py-4">SCOPRI LE TAPPE</button>
+                </div>
+            </div>
+            <div class="max-w-6xl mx-auto px-6 py-20 space-y-24" id="tappe-viaggio-box">
+                <article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto"><img src="./assets/viaggi/bacha-coffee.jpg" alt="Bacha Coffee" loading="lazy" decoding="async"><span class="tnum">01</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 01 • MATTINA</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Bacha Coffee</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Il caffè più celebre di Marrakech: miscele pregiate dal mondo in una cornice storica raffinata.</p><ul class="tlist"><li><i class="fa-solid fa-clock" aria-hidden="true"></i><span><b>Ingresso mattutino:</b> la coda inizia già alle 8:00/8:30.</span></li><li><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i><span><b>Tempistiche:</b> evita attese lunghe per non ritardare le tappe successive.</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span><b>Esperienza:</b> un’atmosfera unica che ripaga ampiamente l’attesa.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/zarib.jpg" alt="Soufiane Zarib" loading="lazy" decoding="async"><span class="tnum">02</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 02 • DESIGN & ARTIGIANATO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Soufiane Zarib</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Showroom di arredi e tappeti iconici a soli 200 metri dal Bacha Coffee (5 minuti a piedi).</p><ul class="tlist"><li><i class="fa-solid fa-rug" aria-hidden="true"></i><span><b>Acquisto tappeti:</b> prezzi elevati: valutiamo insieme alternative più convenienti.</span></li><li><i class="fa-solid fa-door-open" aria-hidden="true"></i><span><b>Ingresso:</b> suonare al portone marrone chiuso (8:30–19:00).</span></li><li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><b>Nota professionale:</b> tappa imperdibile per l’attinenza al vostro lavoro.</span></li><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><b>Indirizzo:</b> J2M5+63V, Rue Marrakech.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto tempty"><span class="tnum">03</span><i class="fa-solid fa-diamond"></i></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 03 • PASSEGGIATA & SHOPPING</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Rue Dar el Bacha</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Tornate verso Bacha Coffee e percorrete una delle vie più eleganti della Medina, ricca di negozi e boutique selezionate.</p><ul class="tlist"><li><i class="fa-solid fa-palette" aria-hidden="true"></i><span><b>Gallerie Dar El Bacha:</b> antiquariato, arte e pezzi unici.</span></li><li><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span><b>Fenna Marrakech:</b> moda, accessori e design locale.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/le-jardin.jpg" alt="Pranzo presso Le Jardin" loading="lazy" decoding="async"><span class="tnum">04</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 04 • PAUSA PRANZO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Pranzo presso Le Jardin</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Un’oasi verde nascosta al civico 32 di Souk Sidi Abdelaziz, nel cuore della Medina.</p><ul class="tlist"><li><i class="fa-solid fa-landmark" aria-hidden="true"></i><span><b>Riad del XVI secolo:</b> dimora storica ristrutturata in giardino all’aperto.</span></li><li><i class="fa-solid fa-leaf" aria-hidden="true"></i><span><b>Design iconico:</b> piastrelle verdi zellige, banani e piante tropicali.</span></li><li><i class="fa-solid fa-couch" aria-hidden="true"></i><span><b>Atmosfera rilassante:</b> angoli salotto immersi nel verde con tartaruga residente.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto"><img src="./assets/viaggi/terrasse-des-epices.jpg" alt="Terrasse des Épices" loading="lazy" decoding="async"><span class="tnum">05</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 05 • POMERIGGIO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Terrasse des Épices</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Pausa dolce, ceramiche selezionate e un drink panoramico.</p><ul class="tlist"><li><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i><span><b>Pausa dolce:</b> ottimi dolciumi tipici marocchini sotto la scalinata del ristorante.</span></li><li><i class="fa-solid fa-vase" aria-hidden="true"></i><span><b>Ceramiche selezionate:</b> negozio nell’androne; chiama Angelica per consulenza in videochiamata.</span></li><li><i class="fa-solid fa-martini-glass" aria-hidden="true"></i><span><b>Drink panoramico:</b> accesso in terrazza soggetto a disponibilità al momento.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/jardin-secret.jpg" alt="Le Jardin Secret" loading="lazy" decoding="async"><span class="tnum">06</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 06 • CULTURA & NATURA</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Le Jardin Secret</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">A soli 150 metri dalla Terrasse des Épices (2 minuti a piedi): giardini islamici rigogliosi e palazzi storici.</p><ul class="tlist"><li><i class="fa-solid fa-clock" aria-hidden="true"></i><span><b>Consiglio orario:</b> se si è fatto troppo tardi, consigliamo di saltare questa tappa.</span></li></ul><div class="flex flex-wrap gap-3 pt-2"><div class="tchip"><strong>100 MAD</strong><span>Biglietto (~10 €) all’ingresso</span></div><div class="tchip"><strong>45–60 min</strong><span>Tempo di visita consigliato</span></div></div></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class=""><div class="tphoto tempty"><span class="tnum">07</span><i class="fa-solid fa-diamond"></i></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 07 • PAUSA & PREPARAZIONE</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Rientro al Riad</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Dopo Le Jardin Secret, rientrate al vostro Riad per rilassarvi e prepararvi con calma per la serata.</p><ul class="tlist"><li><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i><span><b>Punto di riferimento navigatore:</b> Le Foundouk.</span></li></ul></div></article><article class="tappa reveal grid md:grid-cols-2 gap-8 md:gap-16 items-center"><div class="md:order-2"><div class="tphoto"><img src="./assets/viaggi/dar-soukkar.jpg" alt="Dar Soukkar" loading="lazy" decoding="async"><span class="tnum">08</span></div></div><div class="space-y-4"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">TAPPA 08 • CENA & SPETTACOLO</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink leading-tight">Dar Soukkar</h2><p class="text-sm sm:text-base text-[#4A3F38] font-light leading-relaxed">Uno dei ristoranti-spettacolo più iconici di Marrakech, ricavato dai resti di un antico zuccherificio.</p><ul class="tlist"><li><i class="fa-solid fa-fire" aria-hidden="true"></i><span><b>Show dal vivo:</b> danzatrici orientali, musicisti Gnawa, artisti del fuoco e acrobati.</span></li><li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span><b>Menù fisso completo:</b> antipasto, primo, secondo e dolce.</span></li><li><i class="fa-solid fa-euro-sign" aria-hidden="true"></i><span><b>Costo cena:</b> 70 € a persona (bevande escluse).</span></li></ul></div></article>
+            </div>
+            <div class="vetrina-sec">
+                <div class="max-w-6xl mx-auto px-6 py-20">
+                    <div class="reveal text-center mb-12"><span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">INFORMAZIONI UTILI • SERATA</span><h2 class="font-cormorant text-4xl sm:text-5xl font-medium text-ink mt-2">Dettagli Pratici Dar Soukkar</h2><div class="orn"><i class="fa-solid fa-diamond text-[9px]"></i></div></div>
+                    <div class="grid md:grid-cols-3 gap-8"><div class="reveal pcard p-6 text-center" style="transition-delay:0ms"><i class="fa-solid fa-shirt text-2xl text-luxuryGold mb-3"></i><h3 class="font-cormorant text-2xl font-medium text-ink mb-2">Dress code elegante</h3><p class="text-sm text-[#4A3F38] font-light leading-relaxed">Per gli uomini sono vietati pantaloncini, maniche corte e sandali.</p></div><div class="reveal pcard p-6 text-center" style="transition-delay:120ms"><i class="fa-solid fa-taxi text-2xl text-luxuryGold mb-3"></i><h3 class="font-cormorant text-2xl font-medium text-ink mb-2">Taxi andata e ritorno</h3><p class="text-sm text-[#4A3F38] font-light leading-relaxed">Prelievo ore 20:00–20:15 al punto d’incontro; pagamento diretto al tassista.</p></div><div class="reveal pcard p-6 text-center" style="transition-delay:240ms"><i class="fa-solid fa-calendar-check text-2xl text-luxuryGold mb-3"></i><h3 class="font-cormorant text-2xl font-medium text-ink mb-2">Prenotazione</h3><p class="text-sm text-[#4A3F38] font-light leading-relaxed">Prenotazione anticipata obbligatoria per assicurare il tavolo e il transfer.</p></div></div>
+                </div>
+            </div>
+            <div class="max-w-3xl mx-auto px-6 py-20 text-center space-y-6 reveal">
+                <h2 class="font-cormorant text-5xl sm:text-6xl font-medium text-ink">Buon viaggio a Marrakech!</h2>
+                <p class="text-sm text-[#4A3F38] font-light">Vuoi un itinerario su misura, con riad selezionati ed esperienze locali? Scrivici su WhatsApp.</p>
+                <a href="https://wa.me/393391290800?text=Ciao%2C%20vorrei%20informazioni%20sui%20viaggi%20a%20Marrakech" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-luxuryGold text-white px-10 py-4 text-xs tracking-[0.2em] uppercase font-semibold"><i class="fa-brands fa-whatsapp text-base"></i>ORGANIZZA IL TUO VIAGGIO</a>
+            </div>
+        </section>
     </main>
 
+    <a href="https://wa.me/393391290800" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
     <div id="toast" role="status" aria-live="polite" inert class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-panel border border-luxuryGold/40 text-ink text-xs px-5 py-3 opacity-0 pointer-events-none transition-opacity duration-300 shadow-xl"></div>
 
     <!-- FOOTER -->
-    <footer class="bg-panel border-t border-line pt-14 pb-8 text-sm text-[#6E625A]">
+    <footer class="site-footer pt-16 pb-8 text-sm text-[#6E625A]">
         <div class="max-w-7xl mx-auto px-6 grid gap-10 md:grid-cols-3">
             <div class="space-y-3">
                 <img src="./assets/sito/logo.png" alt="Alesia Escape Marocco" loading="lazy" class="h-28 w-auto -ml-3">
@@ -445,6 +598,7 @@
                 navCol: "COLLEZIONE",
                 navVisit: "CHI SIAMO",
                 navContact: "CONTATTI",
+                navTravel: "VIAGGI",
                 cartTitle: "IL TUO CARRELLO",
                 cartTotal: "TOTALE ORDINE:",
                 checkoutBtn: "PROCEDI ALLA CASSA",
@@ -505,6 +659,7 @@
                 navCol: "COLLECTION",
                 navVisit: "ABOUT US",
                 navContact: "CONTACT",
+                navTravel: "TRAVEL",
                 cartTitle: "YOUR CART",
                 cartTotal: "ORDER TOTAL:",
                 checkoutBtn: "PROCEED TO CHECKOUT",
@@ -873,32 +1028,36 @@
 
         document.getElementById('close-product-modal-btn').onclick = chiudiModalProdotto;
 
-        function creaCardHTML(p) {
+        function creaCardHTML(p, i) {
             const nome = L(p, 'nome');
             return `
-                <article class="bg-[#F1EAE2] border border-[#E2D5C8] overflow-hidden card-shadow flex flex-col justify-between p-4">
-                    <button type="button" onclick="apriModalProdotto(${p.id})" class="text-left w-full" aria-label="${t('detailsBtn')}: ${nome}">
-                        <span class="block h-64 sm:h-72 overflow-hidden bg-[#EDE3D8] p-4 flex items-center justify-center">
-                            <img src="${p.foto}" alt="${nome}" width="400" height="400" loading="lazy" decoding="async" onerror="mostraFallbackImmagine(this)" class="w-full h-full object-contain">
+                <article class="pcard reveal" style="transition-delay:${((i||0)%2)*120}ms">
+                    <button type="button" onclick="apriModalProdotto(${p.id})" class="text-left w-full block" aria-label="${t('detailsBtn')}: ${nome}">
+                        <span class="pimg">
+                            <img src="${p.foto}" alt="${nome}" loading="lazy" decoding="async" onerror="mostraFallbackImmagine(this)">
+                            <em class="pview">${t('detailsBtn')}</em>
                         </span>
-                        <span class="block pt-4">
-                            <span class="block text-xs tracking-[0.2em] text-luxuryGold uppercase">${L(p, 'categoria') || "ARTIGIANATO"}</span>
-                            <span class="block font-cormorant text-xl text-ink mt-1">${nome}</span>
-                            <span class="block text-luxuryGold font-serif text-lg mt-2">€${p.prezzo.toFixed(2)}</span>
+                        <span class="block px-6 pt-6 text-center">
+                            <span class="block text-[11px] tracking-[0.25em] text-luxuryGold uppercase">${L(p, 'categoria') || "ARTIGIANATO"}</span>
+                            <span class="block font-cormorant text-3xl sm:text-4xl font-medium text-ink mt-2">${nome}</span>
+                            <span class="block text-luxuryGold font-serif text-2xl mt-2">€${p.prezzo.toFixed(2)}</span>
                         </span>
                     </button>
-                    <button type="button" onclick="${p.varianti ? 'apriModalProdotto(' + p.id + ')' : 'aggiungiAlCarrello(' + p.id + ')'}" class="mt-4 w-full bg-luxuryGold hover:bg-luxuryGoldHover text-white py-3 text-xs tracking-[0.15em] uppercase font-semibold transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>${t('addShort')}
-                    </button>
+                    <div class="p-6 pt-5">
+                        <button type="button" onclick="${p.varianti ? 'apriModalProdotto(' + p.id + ')' : 'aggiungiAlCarrello(' + p.id + ')'}" class="w-full bg-luxuryGold text-white py-3.5 text-xs tracking-[0.15em] uppercase font-semibold flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>${t('addShort')}
+                        </button>
+                    </div>
                 </article>`;
         }
 
         function renderizzaGriglie() {
             document.getElementById('home-featured-grid').innerHTML = databaseProdotti.map(creaCardHTML).join('');
             document.getElementById('full-catalog-grid').innerHTML = databaseProdotti.map(creaCardHTML).join('');
+            if (window.attivaReveal) window.attivaReveal();
         }
 
-        const TITOLI = { prodotti: 'navCol', chisiamo: 'navVisit', contatti: 'navContact', grazie: 'thanksTitle' };
+        const TITOLI = { prodotti: 'navCol', chisiamo: 'navVisit', contatti: 'navContact', viaggi: 'navTravel', grazie: 'thanksTitle' };
         function vistaCorrente() {
             const n = (window.location.hash || '#home').slice(1);
             return document.getElementById('view-' + n) ? n : 'home';
@@ -1050,6 +1209,13 @@
             })) });
             document.head.appendChild(s);
         }
+
+        (function () {
+            document.documentElement.classList.add('js');
+            const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 }) : null;
+            window.attivaReveal = () => document.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+            attivaReveal();
+        })();
     </script>
 </body>
 </html>
