@@ -1174,6 +1174,9 @@
             const msgWa = encodeURIComponent(`Buongiorno, vorrei informazioni sul prodotto: ${p.nome} (€${p.prezzo.toFixed(2)})`);
             document.getElementById('modal-whatsapp-btn').href = `https://wa.me/393391290800?text=${msgWa}`;
             document.getElementById('modal-add-to-cart-btn').onclick = () => { aggiungiAlCarrello(p.id, 1, varianteSelezionata); chiudiModalProdotto(); };
+            // Ogni nuovo prodotto si apre dall'inizio delle informazioni, anche su mobile.
+            const pannelloDettagli = document.querySelector('#product-detail-modal .modal-scroll');
+            if (pannelloDettagli) pannelloDettagli.scrollTop = 0;
             document.getElementById('product-detail-modal').classList.remove('opacity-0', 'pointer-events-none');
         }
 
