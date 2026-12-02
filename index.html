@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALESIA ESCAPE MAROCCO — Artigianato Autentico Marocchino</title>
-    <meta name="description" content="Candelieri, vasi e oggetti d'arredo in tadelakt e ceramica, fatti a mano dagli artigiani della Medina di Marrakech.">
+    <meta name="description" content="Candelieri, vasi e oggetti d’arredo in ceramica, realizzati a mano dagli artigiani della Medina di Marrakech.">
     <meta name="theme-color" content="#2A1E19">
     <meta property="og:type" content="website">
     <meta property="og:title" content="ALESIA ESCAPE MAROCCO — Artigianato Autentico Marocchino">
-    <meta property="og:description" content="Candelieri, vasi e oggetti d'arredo in tadelakt e ceramica, fatti a mano dagli artigiani della Medina di Marrakech.">
+    <meta property="og:description" content="Candelieri, vasi e oggetti d’arredo in ceramica, realizzati a mano dagli artigiani della Medina di Marrakech.">
     <meta property="og:image" content="./assets/sito/img_homme.jpeg">
     <meta property="og:site_name" content="Alesia Escape Marocco">
     <meta property="og:locale" content="it_IT">
@@ -116,8 +116,8 @@
         .rise{opacity:0;animation:rise .9s cubic-bezier(.16,1,.3,1) forwards}
         @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
         .marquee{background:#A95938;color:#FBE9CF;overflow:hidden;white-space:nowrap;border-block:1px solid #C9962B;padding:.8rem 0}
-        .marquee-track{display:inline-flex;gap:2.5rem;animation:marq 32s linear infinite;font-size:.78rem;letter-spacing:.35em}
-        .marquee-track span{display:inline-flex;gap:2.5rem}
+        .marquee-track{display:flex;width:max-content;animation:marq 32s linear infinite;font-size:.78rem;letter-spacing:.18em}.marquee-group{display:flex;align-items:center;gap:2.5rem;padding-right:2.5rem;flex-shrink:0}.marquee-group span{display:inline-block;white-space:nowrap}
+        
         @keyframes marq{to{transform:translateX(-50%)}}
         .trust{background:linear-gradient(135deg,#17565E,#1F6F78);color:#F6ECDD}
         .trust p{color:#F6ECDD!important}.trust i{color:#E8B94F!important}
@@ -488,17 +488,17 @@
                 <div class="hshade"></div>
                 <div class="max-w-7xl mx-auto w-full py-20">
                     <div class="max-w-3xl space-y-7 text-white">
-                        <div class="rise flex items-center gap-4"><span class="block w-10 h-px bg-[#E8B94F]"></span><span data-i18n="heroTag" class="text-xs tracking-[0.3em] uppercase text-[#F0D9B0]">LUSSO SILENZIOSO — MARRAKECH</span></div>
+                        <div class="rise flex items-center gap-4 relative" style="top:-10px"><span class="block w-10 h-px bg-[#E8B94F]"></span><span data-i18n="heroTag" class="text-sm tracking-[0.22em] uppercase text-white font-medium" style="text-shadow:0 2px 8px rgba(0,0,0,.85)">LUSSO SILENZIOSO — MARRAKECH</span></div>
                         <h1 data-i18n="heroTitle" class="rise font-cormorant font-medium text-5xl sm:text-7xl lg:text-8xl leading-[1.02]" style="animation-delay:.15s">Artigianato Autentico <br><em><span class="amp">&</span> Ceramiche di Marrakech</em></h1>
-                        <p data-i18n="heroDesc" class="rise text-lg sm:text-xl lg:text-2xl text-white max-w-2xl font-normal leading-relaxed" style="animation-delay:.3s;text-shadow:0 2px 14px rgba(0,0,0,.6)">Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.</p>
+                        <p data-i18n="heroDesc" class="rise text-lg sm:text-xl lg:text-2xl text-white max-w-2xl font-normal leading-relaxed" style="animation-delay:.3s;text-shadow:0 2px 14px rgba(0,0,0,.6)">Oggetti d’arredo scultorei, ceramiche e portacandele realizzati a mano dagli artigiani della Medina.</p>
                         <div class="rise pt-4" style="animation-delay:.45s"><a href="#prodotti" data-i18n="shopBtn" class="cta-hero inline-block text-xs tracking-[0.3em] uppercase px-10 py-4">ESPLORA LA COLLEZIONE</a></div>
                     </div>
                 </div>
             </div>
-            <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ TAJINE ✦ SPEZIE ✦ SOUK</span><span>✦ TADELAKT ✦ MARRAKECH ✦ HANDMADE ✦ MEDINA ✦ ZELLIGE ✦ BERBERO ✦ TAJINE ✦ SPEZIE ✦ SOUK</span></div></div>
+            <div class="marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>MARRAKECH</span><span>✦</span><span>HANDMADE</span><span>✦</span><span>MEDINA</span><span>✦</span><span>ZELLIGE</span><span>✦</span><span>BERBERO</span><span>✦</span><span>TAJINE</span><span>✦</span><span>SPEZIE</span><span>✦</span><span>SOUK</span><span>✦</span></div><div class="marquee-group" aria-hidden="true"><span>MARRAKECH</span><span>✦</span><span>HANDMADE</span><span>✦</span><span>MEDINA</span><span>✦</span><span>ZELLIGE</span><span>✦</span><span>BERBERO</span><span>✦</span><span>TAJINE</span><span>✦</span><span>SPEZIE</span><span>✦</span><span>SOUK</span><span>✦</span></div></div></div>
 
             <ul class="trust max-w-none px-6 py-8 grid gap-6 sm:grid-cols-2 text-center">
-                <li class="space-y-2"><i class="fa-solid fa-hand-holding-heart text-xl" aria-hidden="true"></i><p data-i18n="trust1" class="text-sm text-[#4A3F38] font-light">Scelto di persona nei souk della Medina</p></li>
+                <li class="space-y-2"><i class="fa-solid fa-hand-holding-heart text-xl" aria-hidden="true"></i><p data-i18n="trust1" class="text-sm text-[#4A3F38] font-light">Scelto personalmente nei souk della Medina</p></li>
                 <li class="space-y-2"><i class="fa-solid fa-comments text-xl" aria-hidden="true"></i><p data-i18n="trust3" class="text-sm text-[#4A3F38] font-light">Assistenza diretta su WhatsApp</p></li>
             </ul>
 
@@ -640,7 +640,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="grid sm:grid-cols-3 gap-6 mt-16"><div class="vfeat reveal" style="transition-delay:0ms"><i class="fa-solid fa-people-group"></i><h3>Partiamo insieme</h3><p>Dall’inizio alla fine ti accompagniamo noi, come guide.</p></div><div class="vfeat reveal" style="transition-delay:120ms"><i class="fa-solid fa-map-location-dot"></i><h3>Programma perfetto</h3><p>Un percorso costruito nei minimi dettagli, tappa dopo tappa.</p></div><div class="vfeat reveal" style="transition-delay:240ms"><i class="fa-solid fa-suitcase-rolling"></i><h3>Al resto ci pensiamo noi</h3><p>Tu scegli di partire, all’organizzazione pensiamo noi.</p></div></div>
+                    <div class="grid sm:grid-cols-3 gap-6 mt-16"><div class="vfeat reveal" style="transition-delay:0ms"><i class="fa-solid fa-people-group"></i><h3>Partiamo insieme</h3><p>Dall’inizio alla fine ti accompagniamo noi, come guide.</p></div><div class="vfeat reveal" style="transition-delay:120ms"><i class="fa-solid fa-map-location-dot"></i><h3>Programma perfetto</h3><p>Un percorso costruito nei minimi dettagli, tappa dopo tappa.</p></div><div class="vfeat reveal" style="transition-delay:240ms"><i class="fa-solid fa-suitcase-rolling"></i><h3>Scegli le tue date, al resto ci pensiamo noi!</h3><p>Tu scegli di partire, all’organizzazione pensiamo noi.</p></div></div>
                     <div class="text-center mt-16 reveal">
                         <a href="https://wa.me/393391290800?text=Ciao%2C%20vorrei%20info%20sul%20viaggio%20a%20Marrakech%20dal%2012%20al%2016%20marzo%202027" target="_blank" rel="noopener noreferrer" class="vbtn"><i class="fa-brands fa-whatsapp text-3xl"></i><span>RICHIEDI INFO SUL VIAGGIO</span></a>
                     </div>
@@ -654,11 +654,11 @@
                     <p class="mt-6 text-sm sm:text-base text-[#4A3F38] leading-relaxed border border-[#C9962B]/60 bg-[#FFFDF8] px-6 py-4"><i class="fa-solid fa-circle-info text-luxuryGold mr-2"></i>Questo è un <strong class="font-medium">itinerario ipotetico</strong> del vostro viaggio a Marrakech: non è il programma del viaggio <strong class="font-medium">“Parti con noi”</strong>.</p>
                 </div>
                 
-                <div class="grid md:grid-cols-2 gap-8"><div class="pcard vexp reveal" style="transition-delay:0ms"><span class="vicon"><i class="fa-solid fa-house-chimney-window"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Riad selezionato</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Dormi nel cuore della Medina, in un riad scelto da noi: patii silenziosi, dettagli in zellige e atmosfere che restano nel cuore.</p></div><div class="pcard vexp reveal" style="transition-delay:120ms"><span class="vicon"><i class="fa-solid fa-utensils"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Ristoranti scelti per te</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Una selezione dei ristoranti più adatti a te e ai tuoi gusti: dai sapori della tradizione ai locali più suggestivi, scelti da noi per farti vivere Marrakech anche a tavola.</p></div><div class="pcard vexp reveal" style="transition-delay:0ms"><span class="vicon"><i class="fa-solid fa-sun"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Una giornata ad Agafay</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Lascia la città alle spalle e perditi nel deserto di Agafay: orizzonti infiniti, silenzi e tramonti da ricordare per sempre.</p></div><div class="pcard vexp reveal" style="transition-delay:120ms"><span class="vicon"><i class="fa-solid fa-fire"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Cena e spettacolo</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Una serata tra luci, musica e tradizione: cena con spettacolo dal vivo per chiudere il viaggio con meraviglia.</p></div></div>
+                <div class="grid md:grid-cols-2 gap-8"><div class="pcard vexp reveal" style="transition-delay:0ms"><span class="vicon"><i class="fa-solid fa-house-chimney-window"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Riad selezionato</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Dormi nel cuore della Medina, in un riad scelto da noi: patii silenziosi, dettagli in zellige e atmosfere che restano nel cuore.</p></div><div class="pcard vexp reveal" style="transition-delay:120ms"><span class="vicon"><i class="fa-solid fa-utensils"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Ristoranti scelti per te</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Una selezione dei ristoranti più adatti a te e ai tuoi gusti: dai sapori della tradizione ai locali più suggestivi, scelti da noi per farti vivere Marrakech anche a tavola.</p></div><div class="pcard vexp reveal" style="transition-delay:0ms"><span class="vicon"><i class="fa-solid fa-sun"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Una giornata ad Agafay</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Una giornata tra esperienze autentiche in un camp a 5 stelle, momenti di relax, yoga e meditazione, immersi nella suggestiva atmosfera del deserto. Un’occasione per riconnettersi con sé stessi e lasciarsi sorprendere dalla magia di Agafay.</p></div><div class="pcard vexp reveal" style="transition-delay:120ms"><span class="vicon"><i class="fa-solid fa-fire"></i></span><h3 class="font-cormorant text-4xl font-medium text-ink">Cena e spettacolo</h3><p class="text-base text-[#4A3F38] font-light leading-relaxed">Serate speciali in location accuratamente selezionate, tra sapori della cucina marocchina, musica, spettacoli dal vivo e atmosfere suggestive.</p></div></div>
 
                 <div class="reveal text-center max-w-3xl mx-auto pt-6">
                     <span class="text-xs tracking-[0.3em] uppercase text-luxuryGold">ORGANIZZIAMO NOI PER TE</span>
-                    <h2 class="font-cormorant text-4xl sm:text-6xl font-medium text-ink mt-2 leading-tight">Scegli le date, <em class="vem">al viaggio pensiamo noi</em></h2>
+                    <h2 class="font-cormorant text-4xl sm:text-6xl font-medium text-ink mt-2 leading-tight">Scegli le date, <em class="vem">al resto ci pensiamo noi!</em></h2>
                     <div class="orn"><i class="fa-solid fa-diamond text-[9px]"></i></div>
                     <p class="mt-6 text-lg sm:text-xl text-[#4A3F38] font-light leading-relaxed">Scegli le date e ti organizziamo il viaggio: ti selezioniamo <strong class="font-medium text-ink">voli molto vantaggiosi</strong>, per partire senza pensieri.</p>
                 </div>
@@ -762,7 +762,7 @@
                 specShipVal: "Costi e tempi da concordare",
                 heroTag: "LUSSO SILENZIOSO — MARRAKECH",
                 heroTitle: "Artigianato Autentico <br><em><span class='amp'>&</span> Ceramiche di Marrakech</em>",
-                heroDesc: "Oggetti d'arredo scultorei, ceramiche e portacandele modellati a mano nel Tadelakt tradizionale dagli artigiani della Medina.",
+                heroDesc: "Oggetti d’arredo scultorei, ceramiche e portacandele realizzati a mano dagli artigiani della Medina.",
                 shopBtn: "ESPLORA LA COLLEZIONE",
                 featuredTag: "COLLEZIONE COMPLETA",
                 featuredTitle: "Tutti i Prodotti",
@@ -777,7 +777,7 @@
                 contactTitle: "Hai Domande o Richieste Particolari?",
                 detailsBtn: "DETTAGLI",
                 docTitle: "ALESIA ESCAPE MAROCCO — Artigianato Autentico Marocchino",
-                trust1: "Scelto di persona nei souk della Medina", trust3: "Assistenza diretta su WhatsApp",
+                trust1: "Scelto personalmente nei souk della Medina", trust3: "Assistenza diretta su WhatsApp",
                 shipNote: "Costi e tempi di spedizione da concordare su WhatsApp.",
                 availNote: "Da verificare: i prodotti potrebbero essere in pronta consegna o da ordinare.",
                 footBlurb: "Artigianato marocchino scelto a mano nella Medina di Marrakech.", footShipTitle: "Spedizioni",
@@ -824,7 +824,7 @@
                 specShipVal: "Shipping costs and delivery times to be agreed",
                 heroTag: "QUIET LUXURY — MARRAKECH",
                 heroTitle: "Authentic Crafts <br><em><span class='amp'>&</span> Marrakech Ceramics</em>",
-                heroDesc: "Sculptural decor items, ceramics and candle holders shaped by hand in traditional Tadelakt by Medina artisans.",
+                heroDesc: "Sculptural decor items, ceramics and candle holders handmade by Medina artisans.",
                 shopBtn: "SHOP COLLECTION",
                 featuredTag: "THE FULL COLLECTION",
                 featuredTitle: "All Products",
