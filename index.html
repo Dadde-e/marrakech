@@ -1046,6 +1046,17 @@
                 materiale: "Legno cannettato e vetro",
                 altreFoto: ["./assets/prodotti/Set 3 quadri ritratti di infanzia/Foto.2.png", "./assets/prodotti/Set 3 quadri ritratti di infanzia/Foto.3.png", "./assets/prodotti/Set 3 quadri ritratti di infanzia/Foto.4.png", "./assets/prodotti/Set 3 quadri ritratti di infanzia/Foto 5.jpeg"],
                 descrizione: "Un set di tre quadri decorativi con ritratti d’infanzia, impreziositi da cornici in legno cannettato e vetro. Una composizione delicata e ricercata, ideale per decorare le pareti e aggiungere agli ambienti un tocco di calore e personalità. Il prezzo si riferisce all’intero set di tre quadri. Spedizione esclusa."
+            },
+            {
+                id: 13,
+                nome: "I volti del tempo",
+                categoria: "ARTE E DECORAZIONE",
+                prezzo: 210.00,
+                foto: "./assets/prodotti/i volti del tempo 3 quadri/Foto.1.jpeg",
+                stock: 2,
+                materiale: "Cornice nera",
+                altreFoto: ["./assets/prodotti/i volti del tempo 3 quadri/Foto.2.jpeg", "./assets/prodotti/i volti del tempo 3 quadri/Foto.3.jpeg", "./assets/prodotti/i volti del tempo 3 quadri/Foto.4.jpeg", "./assets/prodotti/i volti del tempo 3 quadri/Foto.5.jpeg"],
+                descrizione: "Un set di tre quadri fotografici in bianco e nero, arricchiti da eleganti cornici nere. Ritratti dal fascino senza tempo, ideali per decorare le pareti con uno stile raffinato e aggiungere carattere agli ambienti. Il prezzo si riferisce all’intero set di tre quadri. Spedizione esclusa."
             }
         ];
 
@@ -1062,7 +1073,8 @@
             9: { nome: "Set of Four Filled Cushions", categoria: "TEXTILES", materiale: "Fabric and filling", descrizione: "A set of four filled cushions designed to add comfort and a decorative touch to your sofa, bed or seating area. Each cushion measures 49 × 49 cm and features a style inspired by Moroccan textiles, perfect for creating a warm and inviting space. The price is for the complete set of four cushions. Shipping not included." },
             10: { nome: "Rug", categoria: "RUGS & TEXTILES", materiale: "Fabric", descrizione: "A decorative rug measuring 107 × 176 cm, ideal for bringing a warm and authentic touch to your home. Perfect for enhancing a living room, bedroom or other spaces, it adds personality to your interior and evokes the charm of Moroccan textiles. Shipping not included." },
             11: { nome: "Set of Four Berber Wall Art Pieces", categoria: "ART & DECOR", materiale: "Ribbed wooden frame", descrizione: "A set of four Berber-inspired artworks, ideal for decorating your walls with an authentic and distinctive touch. The ribbed wooden frames enhance each piece, adding depth and character to the composition. Perfect displayed together to create a harmonious arrangement, they bring the charm of Moroccan craftsmanship and traditions into your home. The price is for the complete set of four artworks. Shipping not included." },
-            12: { nome: "Childhood Portraits", categoria: "ART & DECOR", materiale: "Ribbed wood and glass", descrizione: "A set of three decorative artworks featuring childhood portraits, enhanced by ribbed wooden frames and glass. A delicate and refined composition, ideal for decorating your walls and adding warmth and personality to your home. The price is for the complete set of three artworks. Shipping not included." }
+            12: { nome: "Childhood Portraits", categoria: "ART & DECOR", materiale: "Ribbed wood and glass", descrizione: "A set of three decorative artworks featuring childhood portraits, enhanced by ribbed wooden frames and glass. A delicate and refined composition, ideal for decorating your walls and adding warmth and personality to your home. The price is for the complete set of three artworks. Shipping not included." },
+            13: { nome: "The Faces of Time", categoria: "ART & DECOR", materiale: "Black frame", descrizione: "A set of three black-and-white photographic artworks, enhanced by elegant black frames. Timeless portraits, ideal for decorating your walls with a refined style and adding character to your interior. The price is for the complete set of three artworks. Shipping not included." }
         };
         const L = (p, c) => (linguaCorrente === 'en' && prodottiEN[p.id] && prodottiEN[p.id][c]) || p[c];
         const t = k => (i18n[linguaCorrente] && i18n[linguaCorrente][k]) || i18n.it[k] || k;
