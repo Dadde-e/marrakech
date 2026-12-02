@@ -285,6 +285,10 @@
         .about-media-caption::before{content:"";width:18px;height:1px;flex:0 0 18px;background:#A95938}
         .about-media-control[aria-pressed="true"] .about-media-caption{background:#A95938;border-color:#E8B94F;color:#FFF9EF}
         .about-media-control[aria-pressed="true"] .about-media-caption::before{background:#E8B94F}
+        .about-media-audio-icon{position:absolute;right:1rem;bottom:1rem;z-index:3;display:flex;align-items:center;justify-content:center;width:2.35rem;height:2.35rem;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(42,30,25,.72);color:#fff;font-size:.95rem;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;backdrop-filter:blur(6px)}
+        .about-media-audio-icon .fa-volume-high{display:none}
+        .about-media-control[aria-pressed="true"] .about-media-audio-icon .fa-volume-xmark{display:none}
+        .about-media-control[aria-pressed="true"] .about-media-audio-icon .fa-volume-high{display:inline}
         .about-media-photo{margin:0}
         .about-media-photo-caption{position:absolute;left:1.2rem;bottom:1.2rem;z-index:2;max-width:calc(100% - 2.4rem)}
         .about-media-card.reveal{transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1),clip-path 1.1s}
@@ -610,13 +614,7 @@
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div class="relative">
                     <div class="arch-frame"><img src="./assets/sito/chisiamo.jpg" alt="Alesia Escape Marocco" loading="lazy" onerror="mostraFallbackImmagine(this)"></div>
-                    <div class="absolute -bottom-6 -right-2 sm:right-6 bg-panel border border-luxuryGold/40 p-5 rounded-xl shadow-lg max-w-xs">
-                        <div class="flex items-center gap-3 text-luxuryGold font-bold text-xs tracking-wider uppercase">
-                            <i class="fa-brands fa-instagram text-xl"></i>
-                            <span data-i18n="igTag">ESPERIENZE & VIAGGI</span>
-                        </div>
-                        <p class="text-xs text-[#6E625A] mt-1 font-light" data-i18n="igBox">Segui la pagina Instagram per vedere dal vivo la selezione di ogni oggetto nei souk!</p>
-                    </div>
+                    
                 </div>
 
                 <div class="space-y-6 reveal">
@@ -647,21 +645,21 @@
                 <div class="text-center max-w-2xl mx-auto mb-12 reveal">
                     <span class="text-xs tracking-[0.3em] uppercase text-luxuryGold" data-i18n="aboutMediaTag">MOMENTI DA MARRAKECH</span>
                     <h2 class="font-cormorant text-4xl sm:text-5xl text-ink mt-3" data-i18n="aboutMediaTitle">Dentro la nostra storia</h2>
-                    <p class="text-sm text-[#6E625A] font-light leading-relaxed mt-4" data-i18n="aboutMediaText">Immagini e piccoli momenti che raccontano la bellezza di Marrakech. Tocca un video per ascoltarne l’audio; tocca di nuovo o in un altro punto della pagina per disattivarlo.</p>
+                    <p class="text-sm text-[#6E625A] font-light leading-relaxed mt-4" data-i18n="aboutMediaText">Immagini e piccoli momenti che raccontano la bellezza di Marrakech.</p>
                     <div class="orn"><i class="fa-solid fa-diamond text-[9px]"></i></div>
                 </div>
                 <div class="about-media-grid">
                     <button type="button" class="about-media-card about-media-control reveal" onclick="toggleAudioChiSiamo(this)" aria-pressed="false" aria-label="Ascolta il video 1">
                         <video class="about-media-video" src="./assets/sito/Video-foto chi siamo/Video.1.mp4" autoplay muted loop playsinline preload="metadata"></video>
-                        <span class="about-media-overlay"><span class="about-media-caption" data-i18n="aboutVideo1">Atmosfere della Medina</span></span></span>
+                        <span class="about-media-overlay"><span class="about-media-caption" data-i18n="aboutVideo1">Atmosfere della Medina</span></span><span class="about-media-audio-icon" aria-hidden="true"><i class="fa-solid fa-volume-xmark"></i><i class="fa-solid fa-volume-high"></i></span>
                     </button>
                     <button type="button" class="about-media-card about-media-control reveal" onclick="toggleAudioChiSiamo(this)" aria-pressed="false" aria-label="Ascolta il video 3">
                         <video class="about-media-video" src="./assets/sito/Video-foto chi siamo/Video.3.mp4" autoplay muted loop playsinline preload="metadata"></video>
-                        <span class="about-media-overlay"><span class="about-media-caption" data-i18n="aboutVideo3">La bellezza dell’artigianato</span></span></span>
+                        <span class="about-media-overlay"><span class="about-media-caption" data-i18n="aboutVideo3">La bellezza dell’artigianato</span></span><span class="about-media-audio-icon" aria-hidden="true"><i class="fa-solid fa-volume-xmark"></i><i class="fa-solid fa-volume-high"></i></span>
                     </button>
                     <button type="button" class="about-media-card about-media-control reveal" onclick="toggleAudioChiSiamo(this)" aria-pressed="false" aria-label="Ascolta il video 4">
                         <video class="about-media-video" src="./assets/sito/Video-foto chi siamo/Video.4.mp4" autoplay muted loop playsinline preload="metadata"></video>
-                        <span class="about-media-overlay"><span class="about-media-caption" data-i18n="aboutVideo4">Un viaggio da vivere</span></span></span>
+                        <span class="about-media-overlay"><span class="about-media-caption" data-i18n="aboutVideo4">Un viaggio da vivere</span></span><span class="about-media-audio-icon" aria-hidden="true"><i class="fa-solid fa-volume-xmark"></i><i class="fa-solid fa-volume-high"></i></span>
                     </button>
                     <figure class="about-media-card about-media-photo reveal">
                         <img src="./assets/sito/Video-foto chi siamo/Foto a.png" alt="Un dettaglio di Marrakech" loading="lazy" decoding="async" onerror="mostraFallbackImmagine(this)">
@@ -722,7 +720,7 @@
                         <div class="reveal space-y-6">
                             <span class="text-xs sm:text-sm tracking-[0.4em] uppercase text-[#F0D9B0]">IL NOSTRO VIAGGIO • MARRAKECH</span>
                             <h2 class="font-cormorant font-medium text-6xl sm:text-8xl leading-[1]">Parti <em>con noi</em></h2>
-                            <p class="text-xl sm:text-2xl font-light leading-relaxed text-white/95 max-w-xl">Un viaggio in cui parti direttamente con noi: ti facciamo da guida, con un programma costruito alla perfezione.</p>
+                            <p class="text-xl sm:text-2xl font-light leading-relaxed text-white/95 max-w-xl">Un viaggio in cui parti con noi: ti facciamo da guida, con un programma costruito su misura.</p>
                             <p class="text-lg text-[#F0C987]">Se vuoi info scrivici, al resto ci pensiamo noi.</p>
                         </div>
                         <div class="reveal pass-wrap">
@@ -743,7 +741,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="grid sm:grid-cols-3 gap-6 mt-16"><div class="vfeat reveal" style="transition-delay:0ms"><i class="fa-solid fa-people-group"></i><h3>Partiamo insieme</h3><p>Dall’inizio alla fine ti accompagniamo noi, come guide.</p></div><div class="vfeat reveal" style="transition-delay:120ms"><i class="fa-solid fa-map-location-dot"></i><h3>Programma perfetto</h3><p>Un percorso costruito nei minimi dettagli, tappa dopo tappa.</p></div><div class="vfeat reveal" style="transition-delay:240ms"><i class="fa-solid fa-suitcase-rolling"></i><h3>Scegli le tue date, al resto ci pensiamo noi!</h3><p>Tu scegli di partire, all’organizzazione pensiamo noi.</p></div></div>
+                    <div class="grid sm:grid-cols-3 gap-6 mt-16"><div class="vfeat reveal" style="transition-delay:0ms"><i class="fa-solid fa-people-group"></i><h3>Partiamo insieme</h3><p>Dall’inizio alla fine ti accompagniamo noi, come guide.</p></div><div class="vfeat reveal" style="transition-delay:120ms"><i class="fa-solid fa-map-location-dot"></i><h3>Programma su misura in base alle esigenze di ogni cliente</h3><p>Un percorso costruito intorno ai tuoi desideri, tappa dopo tappa.</p></div><div class="vfeat reveal" style="transition-delay:240ms"><i class="fa-solid fa-suitcase-rolling"></i><h3>Scegli le tue date, al resto ci pensiamo noi!</h3><p>Tu scegli di partire, all’organizzazione pensiamo noi.</p></div></div>
                     <div class="text-center mt-16 reveal">
                         <a href="https://wa.me/393391290800?text=Ciao%2C%20vorrei%20info%20sul%20viaggio%20a%20Marrakech%20dal%2012%20al%2016%20marzo%202027" target="_blank" rel="noopener noreferrer" class="vbtn"><i class="fa-brands fa-whatsapp text-3xl"></i><span>RICHIEDI INFO SUL VIAGGIO</span></a>
                     </div>
@@ -895,12 +893,12 @@
                 navInterior: "INTERIOR DESIGN",
                 interiorTag: "PROGETTI & AMBIENTI",
                 interiorTitle: "Spazi che raccontano <em>una storia</em>",
-                interiorIntro: "Mi occupo di interior design e ricerca di arredi e complementi capaci di dare identità agli ambienti. Unisco sensibilità estetica, materiali ricercati e dettagli ispirati al Marocco per creare spazi armoniosi, personali e senza tempo.",
+                interiorIntro: "Mi occupo di interior design e ricerca di arredi e complementi capaci di dare identità agli ambienti.<br>Unisco sensibilità estetica, materiali ricercati e dettagli ispirati al Marocco per creare spazi armoniosi, personali e senza tempo.",
                 interiorApproach: "Ogni progetto nasce dall’ascolto e dall’attenzione per i dettagli: colori, texture, forme e oggetti vengono scelti per dialogare tra loro e valorizzare lo spazio.",
-                interiorGallery: "Ceramiche marocchine, tra case e boutique hotel",
+                interiorGallery: "Ceramiche, lampade e tessili marocchini per arredare case e boutique hotels italiani",
                 interiorGalleryText: "Ambientazioni curate da Alesia Interior Design, dove ceramiche e dettagli marocchini dialogano con gli spazi e raccontano uno stile autentico.",
                 interiorCta: "Hai un ambiente da trasformare?",
-                interiorCtaText: "Raccontami la tua idea: possiamo studiare insieme una proposta pensata per i tuoi spazi.",
+                interiorCtaText: "Possiamo progettare insieme i tuoi spazi",
                 interiorCtaBtn: "PARLIAMONE SU WHATSAPP",
                 cartTitle: "IL TUO CARRELLO",
                 cartTotal: "TOTALE ORDINE:",
@@ -927,9 +925,9 @@
                 featuredTitle: "Tutti i Prodotti",
                 seeAll: "VEDI TUTTI \u2192",
                 showAllProducts: "MOSTRA TUTTI I PRODOTTI",
-                catalogTag: "COLLEZIONE FATTA A MANO",
+                catalogTag: "Handmade Products",
                 catalogTitle: "Tutti i Prodotti",
-                aboutMediaTag: "MOMENTI DA MARRAKECH", aboutMediaTitle: "Dentro la nostra storia", aboutMediaText: "Immagini e piccoli momenti che raccontano la bellezza di Marrakech. Tocca un video per ascoltarne l’audio; tocca di nuovo o in un altro punto della pagina per disattivarlo.",
+                aboutMediaTag: "MOMENTI DA MARRAKECH", aboutMediaTitle: "Dentro la nostra storia", aboutMediaText: "Immagini e piccoli momenti che raccontano la bellezza di Marrakech.",
                 aboutVideo1: "Atmosfere della Medina", aboutVideo3: "La bellezza dell’artigianato", aboutVideo4: "Un viaggio da vivere", aboutPhotoCaption: "Un ricordo di Marrakech",
                 visitTag: "LA MIA STORIA",
                 visitTitle: "Marrakech, una passione da condividere",
@@ -947,7 +945,7 @@
                 visitDesc2: "Tra i souk e le botteghe di Marrakech svolgo una ricerca accurata di arredi, complementi e oggetti particolari in stile marocchino. Seleziono personalmente ogni articolo con lo sguardo di un’interior designer, prestando attenzione ai materiali, alle lavorazioni e alla sua capacità di dare carattere a un ambiente.",
                 visitDesc3: "Curo l’importazione in Italia e la successiva spedizione ai clienti, portando nelle vostre case una selezione che racconta il fascino di Marrakech.",
                 visitDesc4: "La stessa passione mi porta a organizzare viaggi su misura a Marrakech, con soggiorni in riad selezionati, esperienze locali e itinerari costruiti intorno ai desideri di chi parte. Per accompagnarvi alla scoperta della città attraverso i suoi luoghi, i suoi sapori e le persone che la rendono speciale.",
-                igTag: "ESPERIENZE & VIAGGI", igBox: "Segui la pagina Instagram per vedere dal vivo la selezione di ogni oggetto nei souk!", igBtn: "GUARDA I RETROSCENA SU INSTAGRAM",
+                igTag: "ESPERIENZE & VIAGGI", igBox: "Segui la pagina Instagram per vedere dal vivo la selezione di ogni oggetto nei souk!", igBtn: "Segui la pagina Instagram per vedere foto e reel!",
                 contactText: "Vuoi un prodotto su misura o desideri informazioni sui tempi di spedizione? Scrivici direttamente.",
                 ctWa: "WhatsApp Diretto", ctWaSub: "Rispondiamo in tempi rapidi", ctMail: "Email Assistenza", ctMailSub: "Per informazioni e ordini",
                 thanksTitle: "Ordine ricevuto", thanksText: "Per completare l’ordine, invia il messaggio preparato su WhatsApp. Ti ricontatteremo per confermare i dettagli.", thanksBtn: "CONTINUA A SCEGLIERE",
@@ -1065,7 +1063,7 @@
         // DATABASE PRODOTTI
         const databaseProdotti = [{
                 id: 1,
-                nome: "Quadro con inserto in tappeto in legno Burgundy",
+                nome: "Quadro in legno color burgundy con inserto in carpet",
                 categoria: "ARTE E DECORAZIONE",
                 prezzo: 430.00,
                 foto: "./assets/prodotti/Quadro in legno burgundy/Foto.1.jpeg",
@@ -1090,7 +1088,7 @@
 
             {
                 id: 2,
-                nome: "Coppia di tappeti colore panna e Burgundy",
+                nome: "Coppia di tappeti colore panna e burgundy",
                 categoria: "TAPPETI E TESSILI",
                 prezzo: 300.00,
                 foto: "./assets/prodotti/Coppia di tappeti panna e burgundy/Foto.1.jpeg",
