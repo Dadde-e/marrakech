@@ -440,6 +440,14 @@
                         <div class="product-benefit"><i class="fa-solid fa-box" aria-hidden="true"></i><span data-i18n="detailShipping">Spedizione in Italia</span></div>
                     </div>
 
+                    <div class="border border-[#D9B98B] bg-[#FBF3E7] p-5 sm:p-6 space-y-2">
+                        <div class="flex items-center gap-2 text-luxuryGold">
+                            <i class="fa-solid fa-house-chimney" aria-hidden="true"></i>
+                            <h3 data-i18n="designHelpTitle" class="font-cormorant text-xl sm:text-2xl font-medium text-ink">Immagina questo prodotto nella tua casa.</h3>
+                        </div>
+                        <p data-i18n="designHelpText" class="text-sm leading-relaxed text-[#4A3F38] font-light">Inviaci una foto del tuo ambiente e, grazie alla nostra esperienza nell’interior design, realizzeremo una proposta di ambientazione personalizzata, studiata per valorizzare i tuoi spazi!</p>
+                    </div>
+
                     <div class="border-t border-b border-line py-4 space-y-3 text-xs text-[#6E625A] font-light">
                         <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specType" class="text-[#6E625A] uppercase tracking-wider">Tipo:</span> <span id="modal-spec-type" class="text-ink min-w-0">Artigianato di Marrakech</span></div>
                         <div id="modal-spec-mat-row" class="hidden grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start"><span data-i18n="specMat" class="text-[#6E625A] uppercase tracking-wider">Materiale:</span> <span id="modal-spec-mat" class="text-ink min-w-0"></span></div>
@@ -795,6 +803,7 @@
                 lblProducts: "PRODOTTI", lblShipping: "SPEDIZIONE", lblTotal: "TOTALE", redirecting: "Apertura di WhatsApp...",
                 specMat: "Materiale:", specDim: "Dimensioni:", dimAsk: "Contattaci per le misure precise", stockNote: "Massimo 2 pezzi per prodotto per ordine.",
                 detailHandmade: "Lavorazione artigianale", detailDecor: "Design d’arredo", detailShipping: "Spedizione in Italia",
+                designHelpTitle: "Immagina questo prodotto nella tua casa.", designHelpText: "Inviaci una foto del tuo ambiente e, grazie alla nostra esperienza nell’interior design, realizzeremo una proposta di ambientazione personalizzata, studiata per valorizzare i tuoi spazi!",
                 phName: "NOME E COGNOME *", phEmail: "EMAIL *", phPhone: "TELEFONO *", phCity: "CITTÀ E CAP *", phAddress: "INDIRIZZO DI SPEDIZIONE COMPLETO *", phNotes: "NOTE PER IL CORRIERE (OPZIONALE)"
             },
             en: {
@@ -857,6 +866,7 @@
                 lblProducts: "PRODUCTS", lblShipping: "SHIPPING", lblTotal: "TOTAL", redirecting: "Opening WhatsApp...",
                 specMat: "Material:", specDim: "Dimensions:", dimAsk: "Contact us for exact measurements", stockNote: "Maximum 2 pieces per product per order.",
                 detailHandmade: "Handcrafted finish", detailDecor: "Decorative design", detailShipping: "Shipping in Italy",
+                designHelpTitle: "Imagine this product in your home.", designHelpText: "Send us a photo of your space and, thanks to our interior design experience, we’ll create a personalized styling proposal designed to enhance your home!",
                 phName: "FULL NAME *", phEmail: "EMAIL *", phPhone: "PHONE *", phCity: "CITY AND POSTCODE *", phAddress: "FULL SHIPPING ADDRESS *", phNotes: "NOTES FOR THE COURIER (OPTIONAL)"
             }
         };
@@ -890,7 +900,7 @@
         // DATABASE PRODOTTI
         const databaseProdotti = [{
                 id: 1,
-                nome: "Inserti con tappeto in legno Burgundy",
+                nome: "Quadro con inserto in tappeto in legno Burgundy",
                 categoria: "ARTE E DECORAZIONE",
                 prezzo: 430.00,
                 foto: "./assets/prodotti/Quadro in legno burgundy/Foto.1.jpeg",
